@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "The Exact Krein-Dirichlet-to-Neumann Law for Critical Braess Transitions in Quantum Graphs, Cubic Tangent Scaling, and Universal Multiplicity-2 Collapse"
+message: "If you use this manuscript or verification code, please cite it as below."
+type: software
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    orcid: "https://orcid.org/0009-0006-7494-9040"
+    email: "editor@airr.science"
+version: "1.0.0"
+date-released: "2026-11-28"
+license: MIT
+repository-code: "https://github.com/lluiseriksson/quantum-graph-braess"

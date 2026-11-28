@@ -1,0 +1,636 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\bOne}{\mathbf{1}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bfv}{\mathbf{f}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\spanop}{span}
+\DeclareMathOperator{\dom}{dom}
+
+\title[Exact Krein--DtN Law for Critical Braess Transitions in Quantum Graphs]{The Exact Krein--Dirichlet-to-Neumann Law for Critical Braess Transitions in Quantum Graphs, Cubic Tangent Scaling, and Universal Multiplicity-2 Collapse}
+
+\author{Lluis Eriksson}
+\address{Independent Researcher}
+\email{editor@airr.science}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Reproducible verification suite, 50-digit \texttt{mpmath} checks, pytest suite, and vector figure scripts archived at \url{https://github.com/lluiseriksson/quantum-graph-braess} (release tag \texttt{v1.0.0}).}
+
+\subjclass[2020]{Primary 34B45, 81Q35; Secondary 35P15, 47A10, 05C50}
+\keywords{quantum graphs, metric graphs, spectral gap, Braess paradox, Krein resolvent formula, Dirichlet-to-Neumann map, reduced Green's function, eigenvalue multiplicity}
+
+\begin{document}
+
+\begin{abstract}
+Attaching a new edge $e_\ell$ of length $\ell>0$ between two points $u,v$ of a compact connected metric graph $\Gamma$ equipped with the Neumann--Kirchhoff Laplacian $-\Delta_\Gamma$ creates a fundamental competition between additional connectivity (which tends to raise the spectral gap $\lambda_1$) and additional mass/length (which tends to lower $\lambda_1$). When does adding $e_\ell$ strictly \emph{lower} the first non-zero eigenvalue---the spectral Braess paradox $\lambda_1(\Gamma\cup_{u,v}e_\ell)<\lambda_1(\Gamma)$---and what is the \emph{exact} critical length $\ell_*(u,v)$ separating spectral-gap improvement from Braess degradation?
+
+We establish a complete, closed-form analytical theory resolving both questions across arbitrary compact metric graphs. First, via a mean-zero $k$-harmonic extension and a complementary high-length cosine trial function, we prove an exact universal Rayleigh deficit formula $\cQ_k(\ell)=\frac{k}{2}\bigl[D^2\cot(\frac{k\ell}{2}) - S^2\frac{kL\tan(k\ell/2)}{kL+2\tan(k\ell/2)}\bigr]$ ($k=\sqrt{\lambda_1(\Gamma)}$, $D=\psi_1(u)-\psi_1(v)$, $S=\psi_1(u)+\psi_1(v)$), yielding a universal upper bound $\ell_*(u,v)\le\ell_{\mathrm{var}}(u,v)\le\pi/k$, proving universal strict collapse for all $\ell>\pi/k$ whenever $(\psi_1(u),\psi_1(v))\neq(0,0)$, and establishing the \emph{zero-length equipotential/loop Braess paradox}: whenever $\psi_1(u)=\psi_1(v)\neq 0$ (including any self-loop off the nodal set), $\lambda_1(\Gamma\cup e_\ell)<\lambda_1(\Gamma)$ for \emph{every} $\ell>0$. Second, whenever $\lambda_1(\Gamma)=k^2$ is simple and $u\neq v$, we combine Krein--Birman--Schwinger resolvent reduction, edge-lengthening monotonicity, and the Hadamard derivative to prove that the exact critical length $\ell_*(u,v)\in[0,\pi/k]$ is determined uniquely by the universal quadratic law in $t=\tan(k\ell_*/2)$:
+\[
+\frac{S^2}{2}\,t^2 + k Q_M\, t - \frac{D^2}{2} = 0,
+\qquad
+Q_M := (\bp^\perp)^\top M_\Gamma(k^2)\bp^\perp
+= -\frac{D^2}{k^2 L} + \sum_{j\ge 2}\frac{(\psi_j(u)\psi_1(v)-\psi_j(v)\psi_1(u))^2}{\lambda_j-k^2},
+\]
+where $M_\Gamma(k^2)=(G_\Gamma'(x,y;k^2))_{x,y\in\{u,v\}}$ is the reduced Green's matrix at $\lambda_1$. This proves that $\ell_{\mathrm{var}}(u,v)$ is literally the zero-mode truncation of the exact Krein law, that higher-mode relaxation universally lowers $\ell_*(u,v)\le\ell_{\mathrm{var}}(u,v)$, and that anti-equipotential pairs ($S=0, D\neq 0$) undergo a sharp \emph{sign transition} in $Q_M$: $\ell_*=\pi/k$ when $Q_M\le 0$, whereas $Q_M>0$ (realized on asymmetric $3$-stars) triggers a finite Braess transition strictly below $\pi/k$. Third, we prove the \emph{Universal Multiplicity-$\ge 2$ Collapse Theorem}: whenever $\dim E_{\lambda_1}(\Gamma)\ge 2$ (circles, equilateral stars, pumpkins, equilateral complete graphs), $\lambda_1(\Gamma\cup_{u,v}e_\ell)\le\lambda_1(\Gamma)$ for \emph{every} $u,v\in\Gamma$ and \emph{every} $\ell>0$. Fourth, on the interval $[0,L]$ we evaluate $M_\Gamma(k^2)$ in closed form, obtaining $kQ_M=\frac{2}{L}\sin(\frac{\pi(v-u)}{L})\cos(\frac{\pi u}{L})\cos(\frac{\pi v}{L})$, the exact cubic tangent law $\tan(\frac{\pi\ell_*(0,a)}{2L})=\tan^3(\frac{\pi a}{2L})$ (with duality $\ell_*(0,a)+\ell_*(0,L-a)=L$), the midpoint law $\ell_*(u,L-u)=L$, and the short-chord limit $\ell_*(u,u+h)/h\to\frac{1}{2}(\sqrt{1+4\tan^2(\pi u/L)}-1)$, revealing a \emph{magic tetrahedral detour angle} $u_{\mathrm{crit}}/L=\frac{1}{\pi}\arctan(\sqrt{2})=\frac{1}{2\pi}\arccos(-1/3)\approx 0.304087$ beyond which even detour chords strictly longer than the geodesic distance improve the spectral gap.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+On a finite combinatorial graph, adding an edge can never decrease the algebraic connectivity (Fiedler value) of the combinatorial Laplacian $L=D-A$: the quadratic form $\sum_{\{i,j\}\in E}(f_i-f_j)^2$ increases monotonically while the vertex mass $\|f\|_2^2$ remains unchanged. On a \emph{metric (quantum) graph} $\Gamma$ equipped with the standard Neumann--Kirchhoff Laplacian $-\Delta_\Gamma$~\cite{BerkolaikoKuchment2013,Kurasov2024}, the physics is fundamentally richer. Every edge $e$ carries one-dimensional Lebesgue measure of length $\ell_e>0$; attaching a new edge $e_\ell$ of length $\ell$ between two points $u,v\in\Gamma$ simultaneously adds kinetic energy $\int_{e_\ell}|f'|^2$ and adds $L^2$-mass $\int_{e_\ell}|f|^2$. As a result, adding an edge can counterintuitively \emph{lower} the first non-zero eigenvalue (spectral gap) $\lambda_1(\Gamma)$---a spectral manifestation of the \emph{Braess paradox} in quantum networks, diffusive transport, and elastic frames~\cite{KennedyKurasovMalenovaMugnolo2016,BandLevy2017,Rohleder2017,BerkolaikoKennedyKurasovMugnolo2019}.
+
+Despite intensive study of spectral surgery and isoperimetric bounds on quantum graphs~\cite{Friedlander2005,KennedyKurasovMalenovaMugnolo2016,BerkolaikoKennedyKurasovMugnolo2019,Kurasov2024}, three fundamental quantitative questions concerning edge-attachment Braess transitions have remained open:
+\begin{enumerate}
+\item \emph{Exact Critical Length Formula:} For an arbitrary compact connected metric graph $\Gamma$ and arbitrary attachment points $u,v\in\Gamma$, is there a closed-form algebraic law determining the exact critical edge length $\ell_*(u,v)$ separating spectral-gap improvement ($\lambda_1(\Gamma\cup_{u,v}e_\ell)>\lambda_1(\Gamma)$) from Braess degradation ($\lambda_1(\Gamma\cup_{u,v}e_\ell)<\lambda_1(\Gamma)$)?
+\item \emph{Role of Higher Eigenmodes and Anti-Equipotential Pairs:} If $\psi_1(u)=-\psi_1(v)\neq 0$ (maximally opposite first eigenfunction values), classical intuition suggests the added edge should help up to the half-wavelength $\ell=\pi/k_1$. Can higher-mode relaxation break this threshold and induce a Braess paradox strictly below $\pi/k_1$?
+\item \emph{Multiplicity Obstruction and Exact Interval Geometry:} What happens universally when $\lambda_1(\Gamma)$ is degenerate ($\dim E_{\lambda_1}(\Gamma)\ge 2$), and what is the exact closed-form phase boundary $\ell_*(u,v)$ on the fundamental benchmark $\Gamma=[0,L]$?
+\end{enumerate}
+
+\subsection*{Setup and Notation}
+Let $\Gamma=(V,E,\{\ell_e\}_{e\in E})$ be a compact connected finite metric graph of total length $L:=|\Gamma|=\sum_{e\in E}\ell_e>0$. The Sobolev space $H^1(\Gamma)$ consists of continuous functions $f\in C(\Gamma)$ whose restriction to each edge $e\cong[0,\ell_e]$ lies in $H^1(0,\ell_e)$. The Neumann--Kirchhoff Laplacian $-\Delta_\Gamma$ is the self-adjoint operator on $L^2(\Gamma)$ associated with the closed symmetric quadratic form
+\[
+\mathcal{E}_\Gamma(f) \;:=\; \int_\Gamma |f'(x)|^2\,dx, \qquad \dom(\mathcal{E}_\Gamma)=H^1(\Gamma).
+\]
+Its domain consists of $f\in H^1(\Gamma)$ that are edgewise $H^2$ and satisfy the Kirchhoff current-conservation condition $\sum_{e\sim w} \partial_e f(w)=0$ at every vertex $w\in V$ (where $\partial_e f(w)$ denotes the derivative directed \emph{into} $e$ from $w$). Its discrete spectrum is
+\[
+0 = \lambda_0(\Gamma) < \lambda_1(\Gamma) \le \lambda_2(\Gamma) \le \dots \to \infty,
+\]
+with an $L^2(\Gamma)$-orthonormal eigenbasis $\{\psi_j\}_{j=0}^\infty$ ($\psi_0\equiv L^{-1/2}$). We write $k:=\sqrt{\lambda_1(\Gamma)}>0$ and $E_{\lambda_1}(\Gamma):=\ker(-\Delta_\Gamma-\lambda_1(\Gamma))$. Given any two points $u,v\in\Gamma$ (which may be interior points of edges; inserting dummy degree-$2$ vertices at $u$ and $v$ leaves $H^1(\Gamma)$ and $-\Delta_\Gamma$ unchanged) and any $\ell>0$, we denote by $\Gamma_\ell:=\Gamma\cup_{u,v} e_\ell$ the compact connected metric graph obtained by attaching a new edge $e_\ell\cong[0,\ell]$ with endpoint $0$ identified to $u$ and endpoint $\ell$ identified to $v$ (forming a self-loop if $u=v$).
+
+\subsection*{Overview of Main Results}
+\begin{itemize}
+\item \textbf{Universal Variational Formula, Equipotential Paradox, and High-Length Collapse (Theorem~\ref{thm:variational}).} For any eigenfunction $\psi_1\in E_{\lambda_1}(\Gamma)$ ($\|\psi_1\|_{L^2(\Gamma)}=1$), setting $D:=\psi_1(u)-\psi_1(v)$ and $S:=\psi_1(u)+\psi_1(v)$, the mean-zero $k$-harmonic extension on $\Gamma_\ell$ ($\ell\in(0,\pi/k)$) yields the exact Rayleigh deficit
+\[
+\cQ_k(\ell) \;=\; \frac{k}{2}\!\left[D^2\cot\!\left(\frac{k\ell}{2}\right) - S^2\,\frac{kL\tan(k\ell/2)}{kL+2\tan(k\ell/2)}\right],
+\]
+implying $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ whenever $\ell>\ell_{\mathrm{var}}(u,v):=\frac{2}{k}\arctan\!\bigl(\frac{|D|(|D|+\sqrt{D^2+(kL)^2 S^2})}{kL\,S^2}\bigr)\in[0,\pi/k]$. In particular, whenever $\psi_1(u)=\psi_1(v)\neq 0$ (equipotential pair or non-nodal self-loop), $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ for \emph{every} $\ell>0$. A complementary cosine trial function proves $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ universally for every $\ell>\pi/k$ whenever $(\psi_1(u),\psi_1(v))\neq(0,0)$.
+\item \textbf{Exact Krein--Dirichlet-to-Neumann Law (Theorem~\ref{thm:krein}).} Whenever $\lambda_1(\Gamma)=k^2$ is simple and $u\neq v$ with $(\psi_1(u),\psi_1(v))\neq(0,0)$, combining edge-lengthening monotonicity, Cauchy interlacing, and Krein resolvent reduction shows that $\ell\mapsto\lambda_1(\Gamma_\ell)$ crosses $\lambda_1(\Gamma)$ at a unique sharp threshold $\ell_*(u,v)\in[0,\pi/k]$ governed by the universal quadratic in $t=\tan(k\ell_*/2)$:
+\[
+\frac{S^2}{2}\,t^2 + k Q_M\,t - \frac{D^2}{2} \;=\; 0,
+\qquad
+Q_M := (\bp^\perp)^\top M_\Gamma(k^2)\bp^\perp,
+\]
+where $\bp^\perp=(\psi_1(v),-\psi_1(u))^\top$ and $M_\Gamma(k^2)$ is the $2\times 2$ reduced Green's matrix at $k^2$. The spectral expansion $Q_M=-\frac{D^2}{k^2 L}+\sum_{j\ge 2}\frac{(\psi_j(u)\psi_1(v)-\psi_j(v)\psi_1(u))^2}{\lambda_j-k^2}$ proves $\ell_*(u,v)\le\ell_{\mathrm{var}}(u,v)$ universally and uncovers a sharp sign transition for anti-equipotential pairs ($S=0, D\neq 0$): $\ell_*=\pi/k$ when $Q_M\le 0$, whereas $Q_M>0$ yields $\ell_*=\frac{2}{k}\arctan(\frac{D^2}{2kQ_M})<\frac{\pi}{k}$ (realized explicitly on the asymmetric $3$-star $(1.0, 0.7, 0.35)$).
+\item \textbf{Universal Multiplicity-$\ge 2$ Collapse (Theorem~\ref{thm:mult2}).} Whenever $\dim E_{\lambda_1}(\Gamma)\ge 2$, $\lambda_1(\Gamma_\ell)\le\lambda_1(\Gamma)$ holds for \emph{every} $u,v\in\Gamma$ and \emph{every} $\ell>0$, with strict inequality for all $\ell>0$ whenever $\exists\,\psi\in E_{\lambda_1}(\Gamma)$ with $\psi(u)=\psi(v)\neq 0$.
+\item \textbf{Exact Interval Laws and Magic Tetrahedral Detour Angle (Theorem~\ref{thm:interval}).} On $\Gamma=[0,L]$, we prove $kQ_M(u,v)=\frac{2}{L}\sin(\frac{\pi(v-u)}{L})\cos(\frac{\pi u}{L})\cos(\frac{\pi v}{L})$, giving the exact cubic tangent law $\tan(\frac{\pi\ell_*(0,a)}{2L})=\tan^3(\frac{\pi a}{2L})$ (with duality $\ell_*(0,a)+\ell_*(0,L-a)=L$ and cubic small-$a$ scaling $\frac{\pi^2}{4L^2}a^3$), the midpoint law $\ell_*(u,L-u)=L$, and the short-chord limit $\ell_*(u,u+h)/h\to\frac{1}{2}(\sqrt{1+4\tan^2(\pi u/L)}-1)$ ($u\in(0,L/2)$), which crosses $1$ at the magic tetrahedral angle $u_{\mathrm{crit}}/L=\frac{1}{\pi}\arctan(\sqrt{2})=\frac{1}{2\pi}\arccos(-1/3)\approx 0.304087$.
+\end{itemize}
+
+\section{Universal Variational Formula, Equipotential Paradox, and High-Length Collapse}
+\label{sec:variational}
+
+We first construct two explicit mean-zero trial functions in $H^1(\Gamma_\ell)$ requiring no knowledge of higher eigenmodes $\psi_j$ ($j\ge 2$): a $k$-harmonic extension valid on $(0,\pi/k)$ and a cosine interpolation valid on $(0,\infty)$.
+
+\begin{theorem}[Universal variational Braess bound, equipotential paradox, and high-length collapse]
+\label{thm:variational}
+Let $\Gamma$ be a compact connected metric graph of total length $L>0$ with first non-zero eigenvalue $\lambda_1(\Gamma)=k^2>0$, let $\psi_1\in E_{\lambda_1}(\Gamma)$ satisfy $\|\psi_1\|_{L^2(\Gamma)}=1$, and let $u,v\in\Gamma$ (possibly $u=v$). Set $D:=\psi_1(u)-\psi_1(v)$ and $S:=\psi_1(u)+\psi_1(v)$.
+\begin{enumerate}
+\item[(a)] \emph{Mean-zero $k$-harmonic Rayleigh deficit.} For every $\ell\in(0,\pi/k)$, there exists a non-zero mean-zero function $f_\ell\in H^1(\Gamma_\ell)$ ($\int_{\Gamma_\ell} f_\ell=0$) satisfying
+\begin{equation}
+\label{eq:var-deficit}
+\cQ_k(\ell) \;:=\; \int_{\Gamma_\ell} |f_\ell'|^2\,dx - k^2\int_{\Gamma_\ell} |f_\ell|^2\,dx
+\;=\; \frac{k}{2}\!\left[D^2\cot\!\left(\frac{k\ell}{2}\right) - S^2\,\frac{kL\tan(k\ell/2)}{kL+2\tan(k\ell/2)}\right].
+\end{equation}
+Consequently, $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ for every $\ell\in(\ell_{\mathrm{var}}(u,v),\pi/k)$, where
+\begin{equation}
+\label{eq:ell-var}
+\ell_{\mathrm{var}}(u,v) \;:=\;
+\begin{cases}
+0, & D=0,\; S\neq 0,\\[2pt]
+\dfrac{2}{k}\arctan\!\left(\dfrac{|D|\bigl(|D|+\sqrt{D^2+(kL)^2 S^2}\bigr)}{kL\,S^2}\right), & D\neq 0,\; S\neq 0,\\[8pt]
+\dfrac{\pi}{k}, & S=0,\; D\neq 0.
+\end{cases}
+\end{equation}
+\item[(b)] \emph{High-length cosine deficit and universal collapse for $\ell>\pi/k$.} For every $\ell>0$, there exists a non-zero mean-zero function $f_\ell^{\mathrm{hi}}\in H^1(\Gamma_\ell)$ satisfying
+\begin{equation}
+\label{eq:hi-deficit}
+\cQ_k^{\mathrm{hi}}(\ell) \;:=\; \int_{\Gamma_\ell} |(f_\ell^{\mathrm{hi}})'|^2\,dx - k^2\int_{\Gamma_\ell} |f_\ell^{\mathrm{hi}}|^2\,dx
+\;=\; \frac{D^2}{8\ell}\bigl(\pi^2 - k^2\ell^2\bigr) - \frac{k^2 L\ell}{4(L+\ell)}\,S^2.
+\end{equation}
+In particular, whenever $(\psi_1(u),\psi_1(v))\neq(0,0)$:
+\begin{itemize}
+\item $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ strictly for \emph{every} $\ell>\pi/k$;
+\item if $S\neq 0$, then $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ strictly for \emph{every} $\ell\ge\pi/k$;
+\item \emph{(Zero-length equipotential and loop Braess paradox)} if $\psi_1(u)=\psi_1(v)\neq 0$ (including any self-loop $u=v$ with $\psi_1(u)\neq 0$), then $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ strictly for \emph{every} $\ell>0$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} Fix $\ell\in(0,\pi/k)$, so $\cos(k\ell/2)>0$ and $\sin(k\ell/2)>0$, and let $c\in\R$ be a constant to be chosen shortly. Define $f_\ell\in H^1(\Gamma_\ell)$ by $f_\ell(x):=\psi_1(x)-c$ for $x\in\Gamma$, and on $e_\ell\cong[0,\ell]$ by the unique solution of $-g''=k^2 g$ matching the boundary values $g(0)=\psi_1(u)-c$ and $g(\ell)=\psi_1(v)-c$:
+\begin{equation}
+\label{eq:kharmonic-ext}
+g(s) \;:=\; \frac{S-2c}{2}\,\frac{\cos\bigl(k(s-\ell/2)\bigr)}{\cos(k\ell/2)}
+\;-\; \frac{D}{2}\,\frac{\sin\bigl(k(s-\ell/2)\bigr)}{\sin(k\ell/2)},
+\qquad s\in[0,\ell].
+\end{equation}
+Indeed, at $s=0$ we obtain $g(0)=\frac{S-2c}{2}+\frac{D}{2}=\psi_1(u)-c$, and at $s=\ell$ we obtain $g(\ell)=\frac{S-2c}{2}-\frac{D}{2}=\psi_1(v)-c$, so $f_\ell\in H^1(\Gamma_\ell)$ (including when $u=v$, where $D=0$ and $g(0)=g(\ell)=\psi_1(u)-c$). Because $\int_\Gamma\psi_1=0$ and the $\sin$ term in~\eqref{eq:kharmonic-ext} is odd about $s=\ell/2$, the total integral of $f_\ell$ is
+\[
+\int_{\Gamma_\ell} f_\ell\,dx \;=\; -cL + \int_0^\ell g(s)\,ds
+\;=\; -cL + \frac{S-2c}{k}\tan\!\left(\frac{k\ell}{2}\right).
+\]
+Choosing
+\[
+c \;:=\; \frac{S\tan(k\ell/2)}{kL+2\tan(k\ell/2)}
+\]
+(whose denominator is strictly positive since $\tan(k\ell/2)>0$) enforces $\int_{\Gamma_\ell} f_\ell=0$ and yields $S-2c=\frac{kLS}{kL+2\tan(k\ell/2)}$. Moreover, $\|f_\ell\|_{L^2(\Gamma_\ell)}^2\ge\|\psi_1-c\|_{L^2(\Gamma)}^2=1+c^2 L\ge 1>0$, so $f_\ell\not\equiv 0$.
+
+On $\Gamma$, since $\int_\Gamma |\psi_1'|^2=k^2\int_\Gamma\psi_1^2=k^2$ and $\int_\Gamma\psi_1=0$, we have $\int_\Gamma(|f_\ell'|^2-k^2 f_\ell^2)=-k^2 c^2 L$. On $e_\ell$, since $-g''=k^2 g$, integration by parts gives
+\[
+\int_0^\ell \bigl(|g'|^2-k^2 g^2\bigr)\,ds \;=\; g(\ell)g'(\ell) - g(0)g'(0).
+\]
+Differentiating~\eqref{eq:kharmonic-ext} gives $g'(\ell)=-\frac{k(S-2c)}{2}\tan(\frac{k\ell}{2})-\frac{kD}{2}\cot(\frac{k\ell}{2})$ and $g'(0)=+\frac{k(S-2c)}{2}\tan(\frac{k\ell}{2})-\frac{kD}{2}\cot(\frac{k\ell}{2})$, whence
+\[
+g(\ell)g'(\ell)-g(0)g'(0) \;=\; \frac{k}{2}\!\left[D^2\cot\!\left(\frac{k\ell}{2}\right) - (S-2c)^2\tan\!\left(\frac{k\ell}{2}\right)\right].
+\]
+Summing the contributions from $\Gamma$ and $e_\ell$ with $t:=\tan(k\ell/2)>0$:
+\begin{align*}
+\cQ_k(\ell)
+&= \frac{k}{2}D^2\cot\!\left(\frac{k\ell}{2}\right) - \frac{k}{2}(S-2c)^2 t - k^2 L c^2 \\
+&= \frac{k}{2}D^2\cot\!\left(\frac{k\ell}{2}\right) - \frac{kS^2 t}{2(kL+2t)^2}\Bigl[(kL)^2 + 2kLt\Bigr]
+\;=\; \frac{k}{2}\!\left[D^2\cot\!\left(\frac{k\ell}{2}\right) - S^2\,\frac{kLt}{kL+2t}\right],
+\end{align*}
+proving~\eqref{eq:var-deficit}. By the Rayleigh--Ritz principle on $\bOne^\perp\cap H^1(\Gamma_\ell)$, $\lambda_1(\Gamma_\ell)-k^2\le\cQ_k(\ell)/\|f_\ell\|_{L^2(\Gamma_\ell)}^2$, so $\cQ_k(\ell)<0$ implies $\lambda_1(\Gamma_\ell)<k^2=\lambda_1(\Gamma)$. Writing $\cQ_k(\ell)=-\frac{k}{t(kL+2t)}\bigl(\frac{kLS^2}{2}t^2 - D^2 t - \frac{kLD^2}{2}\bigr)$, we see that $\cQ_k(\ell)<0$ for $t>0$ iff $\frac{kLS^2}{2}t^2 - D^2 t - \frac{kLD^2}{2}>0$: when $D=0, S\neq 0$ this holds for all $t>0$; when $D\neq 0, S\neq 0$ it holds for all $t>t_{\mathrm{var}}:=\frac{|D|(|D|+\sqrt{D^2+(kL)^2 S^2})}{kLS^2}$, i.e., $\ell\in(\ell_{\mathrm{var}}(u,v),\pi/k)$.
+
+\emph{Proof of (b).} For any $\ell>0$, set $c_{\mathrm{hi}}:=\frac{S\ell}{2(L+\ell)}$ and define $f_\ell^{\mathrm{hi}}\in H^1(\Gamma_\ell)$ by $f_\ell^{\mathrm{hi}}(x):=\psi_1(x)-c_{\mathrm{hi}}$ on $\Gamma$ and
+\[
+h(s) \;:=\; \frac{D}{2}\cos\!\left(\frac{\pi s}{\ell}\right) + \frac{S}{2} - c_{\mathrm{hi}}, \qquad s\in[0,\ell],
+\]
+on $e_\ell$. Then $h(0)=\psi_1(u)-c_{\mathrm{hi}}$, $h(\ell)=\psi_1(v)-c_{\mathrm{hi}}$, $\int_{\Gamma_\ell} f_\ell^{\mathrm{hi}}=-c_{\mathrm{hi}}L + (\frac{S}{2}-c_{\mathrm{hi}})\ell=0$, and $\|f_\ell^{\mathrm{hi}}\|_{L^2(\Gamma_\ell)}^2\ge 1+c_{\mathrm{hi}}^2 L>0$. Since $\int_0^\ell\cos(\pi s/\ell)\,ds=0$ and $\int_0^\ell\cos^2(\pi s/\ell)\,ds=\int_0^\ell\sin^2(\pi s/\ell)\,ds=\ell/2$, we compute directly:
+\begin{align*}
+\cQ_k^{\mathrm{hi}}(\ell)
+&= -k^2 c_{\mathrm{hi}}^2 L + \frac{D^2}{4}\!\left(\frac{\pi^2}{\ell^2}-k^2\right)\!\frac{\ell}{2} - k^2\ell\!\left(\frac{S}{2}-c_{\mathrm{hi}}\right)^2 \\
+&= \frac{D^2}{8\ell}(\pi^2-k^2\ell^2) - \frac{k^2 L\ell}{4(L+\ell)}\,S^2,
+\end{align*}
+proving~\eqref{eq:hi-deficit}. If $(\psi_1(u),\psi_1(v))\neq(0,0)$, then $D^2+S^2=2(\psi_1(u)^2+\psi_1(v)^2)>0$: for $\ell>\pi/k$, both terms in~\eqref{eq:hi-deficit} are non-positive and at least one is strictly negative, so $\cQ_k^{\mathrm{hi}}(\ell)<0$ and $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$. For $S\neq 0$, $\cQ_k^{\mathrm{hi}}(\pi/k)<0$ as well. Finally, if $D=0$ and $S\neq 0$, Part~(a) gives $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ on $(0,\pi/k)$ while~\eqref{eq:hi-deficit} gives $\cQ_k^{\mathrm{hi}}(\ell)<0$ on $[\pi/k,\infty)$, covering all $\ell>0$.
+\end{proof}
+
+\section{Exact Krein--Dirichlet-to-Neumann Law for Simple $\lambda_1$}
+\label{sec:krein}
+
+To upgrade the variational upper bound $\ell_{\mathrm{var}}(u,v)$ into an \emph{exact} formula for the critical length $\ell_*(u,v)$, we first collect three structural properties of the eigenvalue curve $\ell\mapsto\lambda_1(\Gamma_\ell)$ in a self-contained lemma.
+
+\begin{lemma}[Edge-lengthening monotonicity, Cauchy interlacing, and Hadamard derivative]
+\label{lem:monotonicity}
+Let $\Gamma$ be a compact connected metric graph with $\lambda_1(\Gamma)=k^2>0$, and let $\Gamma_\ell=\Gamma\cup_{u,v}e_\ell$ for $\ell>0$.
+\begin{enumerate}
+\item[(a)] \emph{Monotonicity in $\ell$.} For every $j\ge 1$, the map $\ell\mapsto\lambda_j(\Gamma_\ell)$ is continuous and monotonically non-increasing on $(0,\infty)$.
+\item[(b)] \emph{Cauchy interlacing on $(0,\pi/k)$.} If $\lambda_1(\Gamma)=k^2$ is simple, then $\lambda_2(\Gamma_\ell)\ge k^2$ for every $\ell\in(0,\pi/k)$.
+\item[(c)] \emph{Hadamard derivative.} If $\lambda(\ell_0)$ is a simple positive eigenvalue of $-\Delta_{\Gamma_{\ell_0}}$ with normalized eigenfunction $F=(f,g)$ ($f=F|_\Gamma$, $g=F|_{e_{\ell_0}}$), then $\lambda(\ell)$ is real-analytic in a neighborhood of $\ell_0$ with derivative
+\begin{equation}
+\label{eq:hadamard}
+\lambda'(\ell_0) \;=\; -\frac{1}{\ell_0}\int_0^{\ell_0}\bigl(|g'(s)|^2 + \lambda(\ell_0)|g(s)|^2\bigr)\,ds
+\;=\; -\bigl(|g'(s)|^2 + \lambda(\ell_0)|g(s)|^2\bigr)\Big|_{e_{\ell_0}} \;\le\; 0,
+\end{equation}
+where the energy density $|g'(s)|^2+\lambda(\ell_0)|g(s)|^2$ is constant along $e_{\ell_0}$, and $\lambda'(\ell_0)<0$ strictly whenever $g\not\equiv 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Proof of (a).} Fix $0<\ell<\ell'$. Rescaling $e_\ell\cong[0,\ell]$ linearly onto $e_{\ell'}\cong[0,\ell']$ via $s\mapsto(\ell/\ell')s$ defines a linear isomorphism $T:H^1(\Gamma_\ell)\to H^1(\Gamma_{\ell'})$ mapping $F=(f,g)$ to $TF=(f,\tilde{g})$ with $\tilde{g}(y):=g((\ell/\ell')y)$. For every non-zero $F\in H^1(\Gamma_\ell)$,
+\[
+\int_{\Gamma_{\ell'}} |(TF)'|^2 = \int_\Gamma |f'|^2 + \frac{\ell}{\ell'}\int_0^\ell |g'|^2 \le \int_{\Gamma_\ell}|F'|^2,
+\qquad
+\int_{\Gamma_{\ell'}} |TF|^2 = \int_\Gamma |f|^2 + \frac{\ell'}{\ell}\int_0^\ell |g|^2 \ge \int_{\Gamma_\ell}|F|^2.
+\]
+Hence the Rayleigh quotient satisfies $\mathcal{E}_{\Gamma_{\ell'}}(TF)/\|TF\|_{L^2(\Gamma_{\ell'})}^2\le\mathcal{E}_{\Gamma_\ell}(F)/\|F\|_{L^2(\Gamma_\ell)}^2$ for every $F\neq 0$. Applying the Courant--Fischer min-max characterization over $(j+1)$-dimensional subspaces of $H^1(\Gamma_\ell)$ immediately gives $\lambda_j(\Gamma_{\ell'})\le\lambda_j(\Gamma_\ell)$ for every $j\ge 1$. Continuity of $\ell\mapsto\lambda_j(\Gamma_\ell)$ follows from the same rescaling, which transforms $-\Delta_{\Gamma_\ell}$ into an analytic self-adjoint family of operators on the fixed Hilbert space $L^2(\Gamma)\oplus L^2(0,1)$ with form domain independent of $\ell$ (cf.~\cite[Section~3.1]{BerkolaikoKuchment2013}).
+
+\emph{Proof of (b).} Detaching $e_\ell$ at $u$ and $v$ yields the disconnected graph $\Gamma\sqcup e_\ell$ with form domain $H^1(\Gamma)\oplus H^1(e_\ell)$, whose Neumann spectrum is the multiset union $\sigma(-\Delta_\Gamma)\cup\{0,(\pi/\ell)^2,(2\pi/\ell)^2,\dots\}$. Because $\ell<\pi/k$ and $\lambda_1(\Gamma)=k^2$ is simple, the three lowest eigenvalues of $-\Delta_{\Gamma\sqcup e_\ell}$ are $\lambda_0=0$, $\lambda_1=0$, and $\lambda_2=k^2$. Re-attaching $e_\ell$ restricts the form domain to the closed subspace $\{F\in H^1(\Gamma)\oplus H^1(e_\ell):g(0)=f(u),\,g(\ell)=f(v)\}$, which increases every eigenvalue by Courant--Fischer: $\lambda_j(\Gamma_\ell)\ge\lambda_j(\Gamma\sqcup e_\ell)$ for all $j\ge 0$. Taking $j=2$ gives $\lambda_2(\Gamma_\ell)\ge k^2$.
+
+\emph{Proof of (c).} Pull back $e_\ell$ to the unit interval $[0,1]$ via $y=s/\ell$, defining the fixed Hilbert space $\mathcal{H}=L^2(\Gamma)\oplus L^2(0,1)$ with inner product $\langle(f_1,G_1),(f_2,G_2)\rangle_\ell:=\langle f_1,f_2\rangle_{L^2(\Gamma)}+\ell\langle G_1,G_2\rangle_{L^2(0,1)}$ and quadratic form $q_\ell(f,G):=\int_\Gamma|f'|^2+\ell^{-1}\int_0^1|G'|^2$ on the $\ell$-independent domain $\{(f,G)\in H^1(\Gamma)\oplus H^1(0,1):G(0)=f(u),\,G(1)=f(v)\}$. By Kato's analytic perturbation theory for simple eigenvalues~\cite{Kato1995}, $\lambda(\ell)$ and a normalized eigenvector $F(\ell)=(f(\ell),G(\ell))$ ($\|F(\ell)\|_\ell=1$) depend real-analytically on $\ell$ near $\ell_0$. Differentiating $q_\ell(F(\ell))=\lambda(\ell)\langle F(\ell),F(\ell)\rangle_\ell$ at $\ell_0$ and using the stationarity identity $q_{\ell_0}(F'(\ell_0),F(\ell_0))=\lambda(\ell_0)\langle F'(\ell_0),F(\ell_0)\rangle_{\ell_0}$ yields
+\[
+\lambda'(\ell_0) \;=\; -\frac{1}{\ell_0^2}\int_0^1 |G'(y)|^2\,dy - \lambda(\ell_0)\int_0^1 |G(y)|^2\,dy
+\;=\; -\frac{1}{\ell_0}\int_0^{\ell_0}\bigl(|g'(s)|^2+\lambda(\ell_0)|g(s)|^2\bigr)\,ds.
+\]
+Since $-g''=\lambda(\ell_0)g$ on $[0,\ell_0]$, $\frac{d}{ds}(|g'|^2+\lambda(\ell_0)|g|^2)=2g'(g''+\lambda(\ell_0)g)=0$, so the integrand is constant along $e_{\ell_0}$ and strictly positive whenever $g\not\equiv 0$.
+\end{proof}
+
+We now introduce the reduced Green's matrix of $\Gamma$ at the simple eigenvalue $\lambda_1(\Gamma)=k^2$. For any $x,y\in\Gamma$, the \emph{reduced Green's function} at $\lambda_1=k^2$ is the absolutely and uniformly convergent spectral series
+\begin{equation}
+\label{eq:reduced-green}
+G_\Gamma'(x,y;k^2) \;:=\; \sum_{j\neq 1} \frac{\psi_j(x)\psi_j(y)}{\lambda_j-k^2}
+\;=\; -\frac{1}{k^2 L} + \sum_{j\ge 2}\frac{\psi_j(x)\psi_j(y)}{\lambda_j-k^2},
+\end{equation}
+which is continuous on $\Gamma\times\Gamma$ (by Weyl's law $\lambda_j\asymp j^2$ and uniform boundedness of $\|\psi_j\|_\infty$ on compact metric graphs~\cite{BerkolaikoKuchment2013}) and equals the integral kernel of the reduced resolvent $(-\Delta_\Gamma-k^2)^{-1}P_{\psi_1^\perp}$ on $L^2(\Gamma)$. For any two points $u,v\in\Gamma$, define the symmetric $2\times 2$ \emph{reduced Green's matrix}, the eigenfunction evaluation vector $\bp$, its orthogonal complement $\bp^\perp$, and the \emph{Krein spectral-relaxation invariant} $Q_M$:
+\begin{equation}
+\label{eq:QM-def}
+\begin{aligned}
+M_\Gamma(k^2) &:= \begin{pmatrix} G_\Gamma'(u,u;k^2) & G_\Gamma'(u,v;k^2) \\ G_\Gamma'(v,u;k^2) & G_\Gamma'(v,v;k^2) \end{pmatrix},
+\qquad
+\bp := \begin{pmatrix}\psi_1(u)\\ \psi_1(v)\end{pmatrix}, \\
+\bp^\perp &:= \begin{pmatrix}\psi_1(v)\\ -\psi_1(u)\end{pmatrix},
+\qquad
+Q_M := (\bp^\perp)^\top M_\Gamma(k^2)\bp^\perp.
+\end{aligned}
+\end{equation}
+From~\eqref{eq:reduced-green} and $\psi_0\equiv L^{-1/2}$, $Q_M$ admits the exact spectral decomposition
+\begin{equation}
+\label{eq:QM-spectral}
+Q_M \;=\; -\frac{D^2}{k^2 L} + \sum_{j\ge 2}\frac{\bigl(\psi_j(u)\psi_1(v)-\psi_j(v)\psi_1(u)\bigr)^2}{\lambda_j-k^2}
+\;\ge\; -\frac{D^2}{k^2 L},
+\end{equation}
+since $\lambda_j>k^2$ for all $j\ge 2$. Let $\Lambda_k(\ell)$ denote the symmetric $2\times 2$ Dirichlet-to-Neumann (DtN) matrix of the single edge $e_\ell$ at wavenumber $k\in(0,\pi/\ell)$:
+\begin{equation}
+\label{eq:dtn-edge}
+\Lambda_k(\ell) \;:=\; k\begin{pmatrix} \cot(k\ell) & -\csc(k\ell) \\ -\csc(k\ell) & \cot(k\ell) \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Exact Krein--Dirichlet-to-Neumann law for critical Braess transitions]
+\label{thm:krein}
+Let $\Gamma$ be a compact connected metric graph of total length $L>0$ whose first non-zero eigenvalue $\lambda_1(\Gamma)=k^2>0$ is simple with normalized eigenfunction $\psi_1$. Let $u,v\in\Gamma$ with $u\neq v$, and set $D:=\psi_1(u)-\psi_1(v)$, $S:=\psi_1(u)+\psi_1(v)$, and $Q_M:=(\bp^\perp)^\top M_\Gamma(k^2)\bp^\perp$.
+\begin{enumerate}
+\item[(a)] \emph{Non-nodal exact critical length law.} Suppose $\bp=(\psi_1(u),\psi_1(v))^\top\neq(0,0)$. Then there exists a unique critical length $\ell_*(u,v)\in[0,\pi/k]$ separating strict spectral-gap improvement from strict Braess degradation:
+\[
+\lambda_1(\Gamma_\ell)>\lambda_1(\Gamma)\;\;\forall\,\ell\in(0,\ell_*),
+\qquad
+\lambda_1(\Gamma_{\ell_*})=\lambda_1(\Gamma)\;(\text{if }\ell_*>0),
+\qquad
+\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)\;\;\forall\,\ell>\ell_*.
+\]
+Specifically, setting $t_*:=\tan(k\ell_*/2)\in[0,\infty]$:
+\begin{enumerate}
+\item[(i)] \emph{Generic regime ($D\neq 0,\,S\neq 0$):} $t_*\in(0,\infty)$ is the unique positive root of the universal Krein quadratic
+\begin{equation}
+\label{eq:krein-quad}
+\frac{S^2}{2}\,t^2 + k Q_M\, t - \frac{D^2}{2} \;=\; 0,
+\end{equation}
+giving the exact closed form
+\begin{equation}
+\label{eq:ell-star-closed}
+\ell_*(u,v) \;=\; \frac{2}{k}\arctan\!\left(\frac{-kQ_M + \sqrt{(kQ_M)^2 + S^2 D^2}}{S^2}\right) \;\in\; \left(0,\frac{\pi}{k}\right).
+\end{equation}
+\item[(ii)] \emph{Anti-equipotential sign transition ($S=0,\,D\neq 0$, i.e., $\psi_1(u)=-\psi_1(v)\neq 0$):}
+\begin{equation}
+\label{eq:anti-equipotential}
+\ell_*(u,v) \;=\;
+\begin{cases}
+\dfrac{\pi}{k}, & \text{if } Q_M \le 0,\\[8pt]
+\dfrac{2}{k}\arctan\!\left(\dfrac{D^2}{2k Q_M}\right) \;<\; \dfrac{\pi}{k}, & \text{if } Q_M > 0.
+\end{cases}
+\end{equation}
+\item[(iii)] \emph{Equipotential regime ($D=0,\,S\neq 0$, i.e., $\psi_1(u)=\psi_1(v)\neq 0$):} $\ell_*(u,v)=0$ (and the same holds for a non-nodal self-loop $u=v$ by Theorem~\ref{thm:variational}(b)).
+\end{enumerate}
+\item[(b)] \emph{Higher-mode relaxation inequality.} In every non-nodal case, $\ell_*(u,v)\le\ell_{\mathrm{var}}(u,v)$, with equality if and only if either $D=0$, or $S=0$ and $Q_M\le 0$, or $\psi_j(u)\psi_1(v)=\psi_j(v)\psi_1(u)$ for every $j\ge 2$. In particular, the variational bound~\eqref{eq:ell-var} is the exact zero-mode ($j=0$) truncation of~\eqref{eq:krein-quad}.
+\item[(c)] \emph{Nodal plateau ($\psi_1(u)=\psi_1(v)=0$).} If both attachment points lie on the nodal set of $\psi_1$, then $\lambda_1(\Gamma_\ell)\le\lambda_1(\Gamma)$ for all $\ell>0$, with $\lambda_1(\Gamma_\ell)=\lambda_1(\Gamma)$ on a non-empty nodal plateau $(0,\ell_{\mathrm{nod}}]$ ($\ell_{\mathrm{nod}}>0$) and $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ for all $\ell>2\pi/k$; on $(0,\pi/k)$, $\lambda_1(\Gamma_\ell)$ drops strictly below $k^2$ at the smallest root (if any) of $\det(I_2 + M_\Gamma(k^2)\Lambda_k(\ell))=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Exact Krein--Birman--Schwinger reduction at $\lambda=k^2$ for $\ell\in(0,\pi/k)$.}
+Fix $\ell\in(0,\pi/k)$ and suppose $F=(f,g)\in\dom(-\Delta_{\Gamma_\ell})\setminus\{0\}$ satisfies $-\Delta_{\Gamma_\ell}F=k^2 F$. On $e_\ell\cong[0,\ell]$, $-g''=k^2 g$ with $g(0)=f(u)$ and $g(\ell)=f(v)$. Because $k\ell\in(0,\pi)$, $\sin(k\ell)\neq 0$, so $g$ is uniquely determined by $\bfv_{uv}:=(f(u),f(v))^\top$ via
+\[
+g(s) \;=\; f(u)\frac{\sin(k(\ell-s))}{\sin(k\ell)} + f(v)\frac{\sin(ks)}{\sin(k\ell)}.
+\]
+The derivatives of $g$ directed \emph{into} $e_\ell$ from $0$ and $\ell$ are $g'(0)=-k\cot(k\ell)f(u)+k\csc(k\ell)f(v)$ and $-g'(\ell)=k\csc(k\ell)f(u)-k\cot(k\ell)f(v)$, so the Kirchhoff current vector $\bj:=(-g'(0),g'(\ell))^\top$ leaving $\Gamma$ into $e_\ell$ satisfies $\bj=\Lambda_k(\ell)\bfv_{uv}$. By Kirchhoff conservation on $\Gamma_\ell$, $f\in H^1(\Gamma)$ satisfies the weak equation
+\begin{equation}
+\label{eq:weak-gamma}
+\int_\Gamma f'\varphi'\,dx - k^2\int_\Gamma f\varphi\,dx \;=\; -j_u\,\varphi(u) - j_v\,\varphi(v) \qquad \forall\,\varphi\in H^1(\Gamma).
+\end{equation}
+Decompose $f=\alpha\psi_1+w$ with $\alpha=\langle f,\psi_1\rangle_{L^2(\Gamma)}$ and $w\perp_{L^2(\Gamma)}\psi_1$. Testing~\eqref{eq:weak-gamma} with $\varphi=\psi_1$ gives $0=-\bp^\top\bj$. Testing~\eqref{eq:weak-gamma} with $\varphi=\psi_j$ ($j\neq 1$) gives $(\lambda_j-k^2)\langle w,\psi_j\rangle_{L^2(\Gamma)}=-(\psi_j(u)j_u+\psi_j(v)j_v)$, whence by uniform convergence of~\eqref{eq:reduced-green},
+\[
+w(x) \;=\; -G_\Gamma'(x,u;k^2)j_u - G_\Gamma'(x,v;k^2)j_v \qquad \forall\,x\in\Gamma.
+\]
+Evaluating $f=\alpha\psi_1+w$ at $u$ and $v$ yields the exact finite-dimensional system
+\begin{equation}
+\label{eq:krein-system}
+\bp^\top\bj \;=\; 0,
+\qquad
+\bfv_{uv} \;=\; \alpha\bp - M_\Gamma(k^2)\bj,
+\qquad
+\bj \;=\; \Lambda_k(\ell)\bfv_{uv}.
+\end{equation}
+Conversely, any triple $(\alpha,\bfv_{uv},\bj)$ solving~\eqref{eq:krein-system} reconstructs $f:=\alpha\psi_1-G_\Gamma'(\cdot,u;k^2)j_u-G_\Gamma'(\cdot,v;k^2)j_v\in H^1(\Gamma)$ and $g\in H^2(0,\ell)$ satisfying~\eqref{eq:weak-gamma} and continuity at $u,v$, hence an eigenfunction $F=(f,g)\in\dom(-\Delta_{\Gamma_\ell})$ at eigenvalue $k^2$.
+
+\emph{Step 2: Exact equivalence with~\eqref{eq:krein-quad} when $\bp\neq 0$.}
+Observe that $\Lambda_k(\ell)$ in~\eqref{eq:dtn-edge} is orthogonally diagonalized by $\be_+:=\frac{1}{\sqrt{2}}(1,1)^\top$ and $\be_-:=\frac{1}{\sqrt{2}}(1,-1)^\top$: using $\cot(2\theta)-\csc(2\theta)=-\tan\theta$ and $\cot(2\theta)+\csc(2\theta)=\cot\theta$ with $t:=\tan(k\ell/2)\in(0,\infty)$,
+\begin{equation}
+\label{eq:dtn-eigs}
+\Lambda_k(\ell)\be_+ = (-kt)\,\be_+,
+\qquad
+\Lambda_k(\ell)\be_- = \left(\frac{k}{t}\right)\be_-.
+\end{equation}
+In particular, both eigenvalues of $\Lambda_k(\ell)$ are non-zero for every $\ell\in(0,\pi/k)$, so $\Lambda_k(\ell)$ is invertible.
+
+Assume now $\bp\neq 0$. The condition $\bp^\top\bj=0$ in $\R^2$ holds iff $\bj=c\,\bp^\perp$ for some $c\in\R$. If $c=0$, then $\bj=0\implies\bfv_{uv}=\Lambda_k(\ell)^{-1}\bj=0\implies\alpha\bp=0\implies\alpha=0\implies F\equiv 0$. Therefore every non-trivial eigenfunction at $k^2$ has $c\neq 0$ (and hence $\bj\neq 0$, so $g\not\equiv 0$). Substituting $\bfv_{uv}=\Lambda_k(\ell)^{-1}\bj$ into the second equation of~\eqref{eq:krein-system} gives
+\begin{equation}
+\label{eq:krein-inv}
+\bigl(\Lambda_k(\ell)^{-1}+M_\Gamma(k^2)\bigr)(c\,\bp^\perp) \;=\; \alpha\bp.
+\end{equation}
+Taking the inner product of~\eqref{eq:krein-inv} with $\bp^\perp$ eliminates $\alpha$ (since $(\bp^\perp)^\top\bp=0$) and yields the necessary condition $(\bp^\perp)^\top(\Lambda_k(\ell)^{-1}+M_\Gamma(k^2))\bp^\perp=0$. Conversely, whenever this scalar condition holds, taking $c=1$ and $\alpha:=\|\bp\|^{-2}\bp^\top(\Lambda_k(\ell)^{-1}+M_\Gamma(k^2))\bp^\perp$ uniquely solves~\eqref{eq:krein-inv} (since $\{\bp,\bp^\perp\}$ is an orthogonal basis of $\R^2$). Thus, for $\ell\in(0,\pi/k)$ and $\bp\neq 0$:
+\begin{center}
+$k^2\in\sigma(-\Delta_{\Gamma_\ell})$ $\iff$ $(\bp^\perp)^\top\bigl(\Lambda_k(\ell)^{-1}+M_\Gamma(k^2)\bigr)\bp^\perp=0$,
+\end{center}
+and whenever this holds, $k^2$ is a \emph{simple} eigenvalue of $-\Delta_{\Gamma_\ell}$ whose eigenfunction satisfies $g\not\equiv 0$.
+
+Now evaluate $(\bp^\perp)^\top\Lambda_k(\ell)^{-1}\bp^\perp$ via~\eqref{eq:dtn-eigs}. Since $\be_+^\top\bp^\perp=\frac{\psi_1(v)-\psi_1(u)}{\sqrt{2}}=-\frac{D}{\sqrt{2}}$ and $\be_-^\top\bp^\perp=\frac{\psi_1(v)+\psi_1(u)}{\sqrt{2}}=\frac{S}{\sqrt{2}}$, we obtain
+\[
+(\bp^\perp)^\top\Lambda_k(\ell)^{-1}\bp^\perp
+\;=\; \frac{D^2}{2}\!\left(-\frac{1}{kt}\right) + \frac{S^2}{2}\!\left(\frac{t}{k}\right)
+\;=\; \frac{1}{kt}\!\left(\frac{S^2}{2}t^2 - \frac{D^2}{2}\right).
+\]
+Adding $Q_M=(\bp^\perp)^\top M_\Gamma(k^2)\bp^\perp$ and multiplying by $kt>0$ proves that $k^2\in\sigma(-\Delta_{\Gamma_\ell})$ for $\ell\in(0,\pi/k)$ if and only if $t=\tan(k\ell/2)\in(0,\infty)$ satisfies~\eqref{eq:krein-quad}:
+\[
+\phi(t) \;:=\; \frac{S^2}{2}\,t^2 + kQ_M\,t - \frac{D^2}{2} \;=\; 0.
+\]
+
+\emph{Step 3: Identifying $\ell_*(u,v)$ across all three non-nodal regimes.}
+Case~(iii) ($D=0, S\neq 0$) is already established in Theorem~\ref{thm:variational}(b) ($\lambda_1(\Gamma_\ell)<k^2$ for all $\ell>0$, so $\ell_*=0$). Assume henceforth $D\neq 0$.
+
+First, we show $\lambda_1(\Gamma_\ell)>k^2$ for all sufficiently small $\ell>0$. Let $\Gamma/\{u\sim v\}$ be the metric graph obtained by identifying $u$ and $v$, whose form domain is $H_0^1:=\{f\in H^1(\Gamma):f(u)=f(v)\}$. Because $\lambda_1(\Gamma)=k^2$ is simple and $\psi_1(u)-\psi_1(v)=D\neq 0$, we have $\psi_1\notin H_0^1$, so by compactness of the embedding $H^1(\Gamma)\hookrightarrow L^2(\Gamma)$, $\lambda_1(\Gamma/\{u\sim v\})=\min_{f\in H_0^1\cap\bOne^\perp,\,\|f\|_2=1}\mathcal{E}_\Gamma(f)>k^2$. Suppose for contradiction there existed a sequence $\ell_m\to 0^+$ with $\lambda_1(\Gamma_{\ell_m})\le k^2$, and let $F_m=(f_m,g_m)$ be normalized eigenfunctions ($\|F_m\|_{L^2(\Gamma_{\ell_m})}=1$, $\int_{\Gamma_{\ell_m}} F_m=0$). Then $\int_{\Gamma_{\ell_m}}|F_m'|^2=\lambda_1(\Gamma_{\ell_m})\le k^2$, so by Cauchy--Schwarz
+\[
+|f_m(u)-f_m(v)| \;=\; |g_m(0)-g_m(\ell_m)| \;\le\; \sqrt{\ell_m}\left(\int_0^{\ell_m}|g_m'|^2\right)^{1/2} \;\le\; k\sqrt{\ell_m} \;\to\; 0,
+\]
+and $\|g_m\|_{L^2(e_{\ell_m})}^2\le\ell_m\|g_m\|_\infty^2=O(\ell_m)\to 0$ (since $\|f_m\|_{H^1(\Gamma)}$ is bounded and $H^1(\Gamma)\hookrightarrow C(\Gamma)$). Passing to a weakly convergent subsequence $f_m\rightharpoonup f_\infty$ in $H^1(\Gamma)$ (strongly in $C(\Gamma)$ and $L^2(\Gamma)$) yields $f_\infty\in H_0^1$, $\|f_\infty\|_{L^2(\Gamma)}=1$, $\int_\Gamma f_\infty=0$, and $\mathcal{E}_\Gamma(f_\infty)\le\liminf\mathcal{E}_\Gamma(f_m)\le k^2<\lambda_1(\Gamma/\{u\sim v\})$, a contradiction. Hence $\lambda_1(\Gamma_\ell)>k^2$ for all sufficiently small $\ell>0$.
+
+Now apply Lemma~\ref{lem:monotonicity}(a)--(c):
+\begin{itemize}
+\item \emph{Subcase (i) ($D\neq 0,\,S\neq 0$):} Since $\phi(0)=-D^2/2<0$ and $\phi(t)\to+\infty$ as $t\to\infty$, $\phi$ has a unique positive root $t_*=\frac{-kQ_M+\sqrt{(kQ_M)^2+S^2 D^2}}{S^2}\in(0,\infty)$, giving a unique $\ell_*=\frac{2}{k}\arctan(t_*)\in(0,\pi/k)$ where $k^2\in\sigma(-\Delta_{\Gamma_\ell})$. Because $\lambda_1(\Gamma_\ell)>k^2$ for small $\ell>0$, $\lambda_1(\Gamma_\ell)$ is continuous and non-increasing (Lemma~\ref{lem:monotonicity}(a)), and $\lambda_1(\Gamma_\ell)<k^2$ for $\ell\ge\pi/k$ (Theorem~\ref{thm:variational}(b)), $\lambda_1(\Gamma_\ell)$ must cross $k^2$ at $\ell_*$. At $\ell_*$, Step~2 showed $k^2$ is simple with $g\not\equiv 0$, so Lemma~\ref{lem:monotonicity}(c) gives $\lambda_1'(\ell_*)<0$ strictly. Combining with monotonicity gives $\lambda_1(\Gamma_\ell)>k^2$ for $\ell\in(0,\ell_*)$ and $\lambda_1(\Gamma_\ell)<k^2$ for all $\ell>\ell_*$.
+\item \emph{Subcase (ii) ($S=0,\,D\neq 0$):} Here $\phi(t)=kQ_M t - D^2/2$.
+  \begin{itemize}
+  \item If $Q_M\le 0$, then $\phi(t)\le -D^2/2<0$ for all $t>0$, so $k^2\notin\sigma(-\Delta_{\Gamma_\ell})$ for any $\ell\in(0,\pi/k)$. Since $\lambda_1(\Gamma_\ell)>k^2$ near $0^+$, continuity forces $\lambda_1(\Gamma_\ell)>k^2$ for all $\ell\in(0,\pi/k)$. At $\ell=\pi/k$, defining $f=\psi_1$ on $\Gamma$ and $g(s)=\frac{D}{2}\cos(ks)$ on $e_{\pi/k}$ gives $g(0)=\psi_1(u)$, $g(\pi/k)=\psi_1(v)$ (since $S=0$), $g'(0)=g'(\pi/k)=0$, and $-g''=k^2 g$, so $F=(f,g)$ is an exact eigenfunction of $-\Delta_{\Gamma_{\pi/k}}$ at $k^2$; by continuity $\lambda_1(\Gamma_{\pi/k})=k^2$. For all $\ell>\pi/k$, Theorem~\ref{thm:variational}(b) gives $\lambda_1(\Gamma_\ell)<k^2$. Hence $\ell_*=\pi/k$.
+  \item If $Q_M>0$, then $\phi(t)=0$ has the unique positive root $t_*=D^2/(2kQ_M)$, giving a unique $\ell_*=\frac{2}{k}\arctan(D^2/(2kQ_M))\in(0,\pi/k)$ where $k^2\in\sigma(-\Delta_{\Gamma_\ell})$. Could $k^2$ be $\lambda_2(\Gamma_{\ell_*})$ rather than $\lambda_1(\Gamma_{\ell_*})$? No: if $\lambda_1(\Gamma_{\ell_*})<k^2$, then by continuity $\lambda_1(\Gamma_\ell)$ would have crossed $k^2$ at some $\ell_1\in(0,\ell_*)$, contradicting uniqueness of the root $\ell_*$ of $\phi$ on $(0,\pi/k)$. Hence $\lambda_1(\Gamma_{\ell_*})=k^2$ (simple, with $g\not\equiv 0$ by Step~2), so Lemma~\ref{lem:monotonicity}(c) gives $\lambda_1'(\ell_*)<0$ strictly, and monotonicity yields $\lambda_1(\Gamma_\ell)>k^2$ on $(0,\ell_*)$ and $\lambda_1(\Gamma_\ell)<k^2$ for all $\ell>\ell_*$.
+  \end{itemize}
+\end{itemize}
+
+\emph{Proof of (b).} By~\eqref{eq:QM-spectral}, $kQ_M\ge-\frac{D^2}{kL}$, with equality iff $\psi_j(u)\psi_1(v)=\psi_j(v)\psi_1(u)$ for every $j\ge 2$. In~\eqref{eq:ell-star-closed}, $q\mapsto\frac{-q+\sqrt{q^2+S^2 D^2}}{S^2}=\frac{D^2}{q+\sqrt{q^2+S^2 D^2}}$ is strictly decreasing in $q\in\R$. Evaluating at $q=-\frac{D^2}{kL}$ yields precisely $t_{\mathrm{var}}=\frac{|D|(|D|+\sqrt{D^2+(kL)^2 S^2})}{kL S^2}$, proving $\ell_*(u,v)\le\ell_{\mathrm{var}}(u,v)$ with the stated equality condition (and for $S=0, D\neq 0$, $\ell_{\mathrm{var}}=\pi/k$, so $\ell_*<\ell_{\mathrm{var}}$ iff $Q_M>0$).
+
+\emph{Proof of (c).} When $\bp=(0,0)^\top$, extending $\psi_1$ by $g\equiv 0$ on $e_\ell$ defines an exact mean-zero eigenfunction of $-\Delta_{\Gamma_\ell}$ at eigenvalue $k^2$ for every $\ell>0$, so $\lambda_1(\Gamma_\ell)\le k^2$ for all $\ell>0$. On $\Gamma/\{u\sim v\}$, $\psi_1\in H_0^1$ remains the simple ground state if $\lambda_2(\Gamma/\{u\sim v\})\ge\lambda_2(\Gamma)>k^2$, and the exact same compactness argument as in Step~3 shows $\lambda_2(\Gamma_\ell)>k^2$ for small $\ell>0$, whence $\lambda_1(\Gamma_\ell)=k^2$ on a positive interval $(0,\ell_{\mathrm{nod}}]$. For $\ell>2\pi/k$, the function equal to $\sin(2\pi s/\ell)$ on $e_\ell$ and $0$ on $\Gamma$ is continuous, non-zero, and mean-zero with Rayleigh quotient $(2\pi/\ell)^2<k^2$, proving $\lambda_1(\Gamma_\ell)<k^2$. Finally, for $\ell\in(0,\pi/k)$, $\bp=0$ turns~\eqref{eq:krein-system} into $(I_2+M_\Gamma(k^2)\Lambda_k(\ell))\bfv_{uv}=0$ (with $\alpha$ free, corresponding to $\tilde{\psi}_1$); hence $k^2$ has multiplicity $\ge 2$ (a second branch hits $k^2$ from above) iff $\det(I_2+M_\Gamma(k^2)\Lambda_k(\ell))=0$, and at the smallest such root $\ell_0\in(0,\pi/k)$ the non-trivial solution has $\bfv_{uv}\neq 0$ (hence $g\not\equiv 0$), forcing the crossing branch to enter $(0,k^2)$ for $\ell>\ell_0$.
+\end{proof}
+
+\begin{remark}[Asymmetric $3$-star realization of the $S=0, Q_M>0$ sign transition]
+\label{rem:star-transition}
+Consider the asymmetric $3$-star $\Gamma$ with edge lengths $(1.0, 0.7, 0.35)$ joined at a central vertex $0$ with leaves $1,2,3$. Its first non-zero eigenvalue is simple: $k_1\approx 1.816827$ ($\pi/k_1\approx 1.729164$), with $\psi_1(1)\approx -1.150650$, $\psi_1(2)\approx +0.951343$, and $\psi_1(3)\approx +0.348331$. Choosing $u$ on edge $(0,1)$ at distance $x_{\mathrm{anti}}=1-\frac{1}{k_1}\arccos(-\psi_1(2)/\psi_1(1))\approx 0.671091$ from vertex $0$ and $v=2$ yields an exact anti-equipotential pair $\psi_1(u)=-\psi_1(v)\approx -0.951343$ ($S=0$, $D\approx -1.902686$). Here the variational bound predicts $\ell_{\mathrm{var}}=\pi/k_1\approx 1.729164$, yet higher-mode relaxation produces $Q_M\approx +0.028295>0$, so Theorem~\ref{thm:krein}(a)(ii) predicts a strict early Braess transition at
+\[
+\ell_*(u,v) \;=\; \frac{2}{k_1}\arctan\!\left(\frac{D^2}{2k_1 Q_M}\right) \;\approx\; 1.697909 \;<\; 1.729164 \;=\; \frac{\pi}{k_1},
+\]
+matching direct secular-determinant root finding to $7.64\times 10^{-13}$ (Table~\ref{tab:benchmarks} and Figure~\ref{fig:multigraph}(a)).
+\end{remark}
+
+\section{Universal Multiplicity-$\ge 2$ Quantum Braess Collapse}
+\label{sec:mult2}
+
+When $\lambda_1(\Gamma)$ is degenerate, the linear geometry of the eigenspace $E_{\lambda_1}(\Gamma)$ eliminates the spectral-gap improvement regime $(0,\ell_*)$ \emph{everywhere} on $\Gamma\times\Gamma$.
+
+\begin{theorem}[Universal multiplicity-$\ge 2$ collapse]
+\label{thm:mult2}
+Let $\Gamma$ be a compact connected metric graph with $\dim E_{\lambda_1}(\Gamma)\ge 2$. Then for \emph{every} pair of points $u,v\in\Gamma$ and \emph{every} $\ell>0$:
+\begin{enumerate}
+\item[(a)] $\lambda_1(\Gamma_\ell)\le\lambda_1(\Gamma)$ (no edge attachment of any positive length can ever strictly increase the spectral gap);
+\item[(b)] if there exists $\psi\in E_{\lambda_1}(\Gamma)$ such that $\psi(u)=\psi(v)\neq 0$, then $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ \emph{strictly} for every $\ell>0$.
+\end{enumerate}
+In particular, $\lambda_1(\Gamma_\ell)\le\lambda_1(\Gamma)$ holds universally on every circle $C_L$, equilateral star $S_d$ ($d\ge 3$), $d$-edge pumpkin $P_d$ ($d\ge 3$), and equilateral complete graph $K_n$ ($n\ge 3$), with strict inequality for all $\ell>0$ on all non-antipodal pairs of $C_L$, all pairs of distinct leaves of $S_d$, and all non-nodal equipotential pairs of $P_d$ and $K_n$.
+\end{theorem}
+
+\begin{proof}
+Fix arbitrary $u,v\in\Gamma$. Consider the linear evaluation-difference functional $\Phi_{u,v}:E_{\lambda_1}(\Gamma)\to\R$ defined by $\Phi_{u,v}(\psi):=\psi(u)-\psi(v)$. Because $\dim E_{\lambda_1}(\Gamma)\ge 2$ and $\dim\R=1$, rank--nullity yields $\dim\ker(\Phi_{u,v})\ge 1$, so there exists a normalized eigenfunction $\psi\in E_{\lambda_1}(\Gamma)$ ($\|\psi\|_{L^2(\Gamma)}=1$) satisfying $\psi(u)=\psi(v)$.
+\begin{itemize}
+\item If $\psi(u)=\psi(v)\neq 0$, then $D=0$ and $S=2\psi(u)\neq 0$, so Theorem~\ref{thm:variational}(b) immediately yields $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ strictly for every $\ell>0$.
+\item If $\psi(u)=\psi(v)=0$, then extending $\psi$ by $0$ on $e_\ell$ produces a non-zero mean-zero function $\tilde{\psi}\in H^1(\Gamma_\ell)$ with Rayleigh quotient $\mathcal{E}_{\Gamma_\ell}(\tilde{\psi})/\|\tilde{\psi}\|_{L^2(\Gamma_\ell)}^2=\lambda_1(\Gamma)$, proving $\lambda_1(\Gamma_\ell)\le\lambda_1(\Gamma)$ for every $\ell>0$.
+\end{itemize}
+For the canonical families: on a circle $C_L$ ($k_1=2\pi/L$, $E_{\lambda_1}=\spanop\{\cos(\frac{2\pi x}{L}),\sin(\frac{2\pi x}{L})\}$), for any non-antipodal $u,v$ the symmetric cosine centered at the midpoint of $u,v$ satisfies $\psi(u)=\psi(v)\neq 0$ (whereas for antipodal $u,v$ every $\psi\in E_{\lambda_1}$ has $\psi(u)=-\psi(v)$, so $\psi(u)=\psi(v)$ forces $\psi(u)=\psi(v)=0$, yielding a nodal plateau on $(0,L/2]$). On an equilateral $d$-star $S_d$ ($d\ge 3$, arm length $a$, $k_1=\pi/(2a)$, $\dim E_{\lambda_1}=d-1\ge 2$), every $\psi\in E_{\lambda_1}$ vanishes at the center and takes the form $c_r\sin(\frac{\pi x_r}{2a})$ on arm $r$ with $\sum_{r=1}^d c_r=0$: for any two distinct leaves $r_1,r_2$, choosing $c_{r_1}=c_{r_2}=1$ and $c_{r_3}=-2$ ($0$ elsewhere) gives $\psi(r_1)=\psi(r_2)=1\neq 0$ (strict drop for all $\ell>0$), whereas between the center $0$ and leaf $r_1$, $\psi(0)=0$ forces $\psi(r_1)=0$ (nodal plateau). On a $d$-edge pumpkin $P_d$ ($d\ge 3$, parallel edges of length $a$ joining two vertices, $k_1=\pi/a$, $\dim E_{\lambda_1}=d-1\ge 2$) and equilateral $K_n$ ($n\ge 3$, $\dim E_{\lambda_1}=n-1\ge 2$), $\dim E_{\lambda_1}\ge 2$ holds directly.
+\end{proof}
+
+\section{Exact Interval Chord Law, Cubic Tangent Scaling, and Magic Tetrahedral Angle}
+\label{sec:interval}
+
+On the fundamental benchmark $\Gamma=[0,L]$, Theorem~\ref{thm:krein} evaluates in complete elementary closed form, revealing striking algebraic and geometric laws.
+
+\begin{theorem}[Exact interval chord law, cubic tangent scaling, and magic tetrahedral angle]
+\label{thm:interval}
+Let $\Gamma=[0,L]$ ($L>0$), so $\lambda_1(\Gamma)=(\pi/L)^2$, $k=\pi/L$, and $\psi_1(x)=\sqrt{2/L}\cos(\pi x/L)$. For any $0\le u<v\le L$:
+\begin{enumerate}
+\item[(a)] \emph{Closed-form reduced Green's invariant.}
+\begin{equation}
+\label{eq:interval-kQm}
+k\,Q_M(u,v) \;=\; \frac{2}{L}\sin\!\left(\frac{\pi(v-u)}{L}\right)\cos\!\left(\frac{\pi u}{L}\right)\cos\!\left(\frac{\pi v}{L}\right).
+\end{equation}
+Consequently, the exact critical chord length $\ell_*(u,v)\in(0,L]$ is given explicitly by~\eqref{eq:ell-star-closed}--\eqref{eq:anti-equipotential} with $D=\sqrt{2/L}(\cos(\pi u/L)-\cos(\pi v/L))$, $S=\sqrt{2/L}(\cos(\pi u/L)+\cos(\pi v/L))$, and~\eqref{eq:interval-kQm}.
+\item[(b)] \emph{Endpoint cubic tangent law and duality.} When $u=0$ and $v=a\in(0,L)$,
+\begin{equation}
+\label{eq:cubic-tangent}
+\tan\!\left(\frac{\pi\,\ell_*(0,a)}{2L}\right) \;=\; \tan^3\!\left(\frac{\pi a}{2L}\right).
+\end{equation}
+In particular, $\ell_*(0,a)$ obeys the exact reflection duality $\ell_*(0,a)+\ell_*(0,L-a)=L$ (with fixed point $\ell_*(0,L/2)=L/2$) and the cubic small-$a$ scaling
+\[
+\ell_*(0,a) \;=\; \frac{\pi^2}{4L^2}\,a^3 + O(a^5) \qquad (a\to 0^+),
+\]
+in sharp contrast to the quadratic variational bound $\ell_{\mathrm{var}}(0,a)=\frac{\pi}{2L}a^2+O(a^4)$.
+\item[(c)] \emph{Midpoint reflection law.} For every symmetric pair $v=L-u$ ($u\in[0,L/2)$), $S=0$ and $kQ_M(u,L-u)=-\frac{2}{L}\sin(\frac{2\pi u}{L})\cos^2(\frac{\pi u}{L})\le 0$, whence $\ell_*(u,L-u)=L=\pi/k$ identically.
+\item[(d)] \emph{Short-chord limit and magic tetrahedral detour angle.} For every fixed $u\in(0,L/2)$, as $h\to 0^+$,
+\begin{equation}
+\label{eq:short-chord}
+\lim_{h\to 0^+} \frac{\ell_*(u,u+h)}{h} \;=\; \frac{\sqrt{1+4\tan^2(\pi u/L)} - 1}{2}.
+\end{equation}
+This limiting slope equals $1$ at the unique \emph{magic tetrahedral angle}
+\begin{equation}
+\label{eq:magic-angle}
+\frac{u_{\mathrm{crit}}}{L} \;=\; \frac{1}{\pi}\arctan(\sqrt{2}) \;=\; \frac{1}{2\pi}\arccos\!\left(-\frac{1}{3}\right) \;\approx\; 0.304086724.
+\end{equation}
+For $u\in(u_{\mathrm{crit}},L/2)$, the slope strictly exceeds $1$: there exists $h_0(u)>0$ such that for all $h\in(0,h_0(u))$, attaching a \emph{detour chord} of length $\ell\in(h,\ell_*(u,u+h))$ strictly longer than the geodesic distance $h$ still strictly \emph{increases} the spectral gap $\lambda_1(\Gamma_\ell)>\lambda_1(\Gamma)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} On $[0,L]$, the Neumann eigenbasis is $\psi_0\equiv L^{-1/2}$ and $\psi_n(x)=\sqrt{2/L}\cos(n\pi x/L)$ with $\lambda_n=(n\pi/L)^2$ ($n\ge 1$). We first evaluate the cosine series $H(\theta):=\sum_{n=2}^\infty\frac{\cos(n\theta)}{n^2-1}$ for $\theta\in[0,2\pi]$. Define the continuous function
+\[
+h(\theta) \;:=\; \frac{1}{2} + \frac{1}{4}\cos\theta - \frac{\pi-\theta}{2}\sin\theta, \qquad \theta\in[0,2\pi].
+\]
+Observe that $h(2\pi-\theta)=h(\theta)$, so $h$ is even about $\pi$ and determined on $[0,2\pi]$ by its cosine series on $[0,\pi]$. For every integer $m\ge 1$, integration by parts gives $\int_0^\pi(\pi-\theta)\sin(m\theta)\,d\theta = \bigl[-(\pi-\theta)\frac{\cos(m\theta)}{m}\bigr]_0^\pi - \frac{1}{m}\int_0^\pi\cos(m\theta)\,d\theta=\frac{\pi}{m}$. Using $\sin\theta\cos(n\theta)=\frac{1}{2}[\sin((n+1)\theta)-\sin((n-1)\theta)]$, the cosine coefficients $a_n=\frac{2}{\pi}\int_0^\pi h(\theta)\cos(n\theta)\,d\theta$ evaluate to:
+\begin{itemize}
+\item $a_0/2 = \frac{1}{2} - \frac{1}{2\pi}\int_0^\pi(\pi-\theta)\sin\theta\,d\theta = \frac{1}{2}-\frac{1}{2}=0$;
+\item $a_1 = \frac{1}{4} - \frac{1}{\pi}\cdot\frac{1}{2}\int_0^\pi(\pi-\theta)\sin(2\theta)\,d\theta = \frac{1}{4}-\frac{1}{4}=0$;
+\item for $n\ge 2$: $a_n = -\frac{1}{\pi}\cdot\frac{1}{2}\!\left(\frac{\pi}{n+1}-\frac{\pi}{n-1}\right) = \frac{1}{n^2-1}$.
+\end{itemize}
+Hence $H(\theta)=h(\theta)$ uniformly on $[0,2\pi]$.
+
+Now write $\alpha:=\frac{\pi u}{L}$ and $\beta:=\frac{\pi v}{L}$ ($0\le\alpha<\beta\le\pi$). By the product-to-sum identity $\cos(n\alpha)\cos(n\beta)=\frac{1}{2}[\cos(n(\beta-\alpha))+\cos(n(\alpha+\beta))]$, the reduced Green's function~\eqref{eq:reduced-green} on $[0,L]$ equals
+\[
+G_{[0,L]}'(x,y;k^2) \;=\; \frac{L}{\pi^2}\Bigl[-1 + h\bigl(|\theta_x-\theta_y|\bigr) + h\bigl(\theta_x+\theta_y\bigr)\Bigr],
+\qquad \theta_x:=\frac{\pi x}{L},\;\theta_y:=\frac{\pi y}{L}.
+\]
+Substituting $h(0)=\frac{3}{4}$ and $h(2\theta)=\frac{1}{2}+\frac{1}{4}\cos(2\theta)-\frac{\pi-2\theta}{2}\sin(2\theta)$ gives:
+\begin{align*}
+\frac{\pi^2}{L} G'(u,u) &= \frac{1}{4} + \frac{1}{4}\cos(2\alpha) - \frac{\pi-2\alpha}{2}\sin(2\alpha) = \frac{1}{2}\cos^2\alpha - (\pi-2\alpha)\sin\alpha\cos\alpha, \\
+\frac{\pi^2}{L} G'(v,v) &= \frac{1}{2}\cos^2\beta - (\pi-2\beta)\sin\beta\cos\beta, \\
+\frac{\pi^2}{L} G'(u,v) &= \frac{1}{4}\bigl(\cos(\beta-\alpha)+\cos(\alpha+\beta)\bigr) - \frac{\pi-(\beta-\alpha)}{2}\sin(\beta-\alpha) - \frac{\pi-(\alpha+\beta)}{2}\sin(\alpha+\beta) \\
+&= \frac{1}{2}\cos\alpha\cos\beta - (\pi-\beta)\sin\beta\cos\alpha + \alpha\sin\alpha\cos\beta,
+\end{align*}
+where the last line uses $\sin(\beta-\alpha)+\sin(\alpha+\beta)=2\sin\beta\cos\alpha$ and $\sin(\beta-\alpha)-\sin(\alpha+\beta)=-2\sin\alpha\cos\beta$.
+Now compute $kQ_M = \frac{\pi}{L}\cdot\frac{2}{L}\bigl[\cos^2\beta\, G'(u,u) - 2\cos\alpha\cos\beta\, G'(u,v) + \cos^2\alpha\, G'(v,v)\bigr]$:
+\begin{itemize}
+\item The $\frac{1}{2}\cos^2\alpha\cos^2\beta$ terms cancel identically: $\frac{1}{2}-2\cdot\frac{1}{2}+\frac{1}{2}=0$.
+\item Factoring out $\cos\alpha\cos\beta$ from the remaining terms gives
+\begin{align*}
+&-\cos\beta(\pi-2\alpha)\sin\alpha + 2\bigl((\pi-\beta)\sin\beta\cos\alpha - \alpha\sin\alpha\cos\beta\bigr) - \cos\alpha(\pi-2\beta)\sin\beta \\
+&\qquad = -\pi\sin\alpha\cos\beta + \pi\sin\beta\cos\alpha
+\;=\; \pi\sin(\beta-\alpha).
+\end{align*}
+\end{itemize}
+Multiplying by $\frac{2}{\pi L}\cos\alpha\cos\beta$ yields
+\[
+k Q_M(u,v) \;=\; \frac{2}{L}\sin(\beta-\alpha)\cos\alpha\cos\beta
+\;=\; \frac{2}{L}\sin\!\left(\frac{\pi(v-u)}{L}\right)\cos\!\left(\frac{\pi u}{L}\right)\cos\!\left(\frac{\pi v}{L}\right),
+\]
+proving~\eqref{eq:interval-kQm}.
+
+\emph{Proof of (b).} Set $u=0$ ($\alpha=0$) and $v=a\in(0,L)$ ($\beta=\pi a/L$), and let $\tau:=\tan(\beta/2)\in(0,\infty)$. Then $\cos\beta=\frac{1-\tau^2}{1+\tau^2}$ and $\sin\beta=\frac{2\tau}{1+\tau^2}$, so
+\begin{align*}
+\frac{L}{2} D^2 &= (1-\cos\beta)^2 = \frac{4\tau^4}{(1+\tau^2)^2},
+\qquad
+\frac{L}{2} S^2 = (1+\cos\beta)^2 = \frac{4}{(1+\tau^2)^2}, \\
+\frac{L}{2} kQ_M &= \sin\beta\cos\beta = \frac{2\tau(1-\tau^2)}{(1+\tau^2)^2}.
+\end{align*}
+Multiplying the Krein quadratic~\eqref{eq:krein-quad} by $\frac{L}{2}(1+\tau^2)^2$ produces
+\[
+2 t^2 + 2\tau(1-\tau^2)\,t - 2\tau^4 \;=\; 2(t-\tau^3)(t+\tau) \;=\; 0.
+\]
+Since $t>0$ and $\tau>0$, the unique positive root is $t_*=\tau^3$, proving~\eqref{eq:cubic-tangent}. Replacing $a$ by $L-a$ maps $\tau=\tan(\frac{\pi a}{2L})$ to $\cot(\frac{\pi a}{2L})=\tau^{-1}$, hence $t_*=\tau^3\mapsto\tau^{-3}=t_*^{-1}$, so $\frac{\pi\ell_*(0,L-a)}{2L}=\frac{\pi}{2}-\frac{\pi\ell_*(0,a)}{2L}$, i.e., $\ell_*(0,a)+\ell_*(0,L-a)=L$. Expanding $\ell_*(0,a)=\frac{2L}{\pi}\arctan(\tan^3(\frac{\pi a}{2L}))$ as $a\to 0^+$ gives $\frac{2L}{\pi}(\frac{\pi a}{2L})^3 + O(a^5)=\frac{\pi^2}{4L^2}a^3+O(a^5)$, whereas in~\eqref{eq:ell-var}, $D\sim\frac{\sqrt{2/L}}{2}(\frac{\pi a}{L})^2$ and $S\sim 2\sqrt{2/L}$ give $t_{\mathrm{var}}\sim\frac{|D|}{S}\sim\frac{\pi^2 a^2}{4L^2}$, so $\ell_{\mathrm{var}}(0,a)=\frac{\pi}{2L}a^2+O(a^4)$.
+
+\emph{Proof of (c).} When $v=L-u$ ($u\in[0,L/2)$), $\beta=\pi-\alpha$, so $\cos\beta=-\cos\alpha$ ($S=0$, $D=2\sqrt{2/L}\cos\alpha\neq 0$), and~\eqref{eq:interval-kQm} gives $kQ_M(u,L-u)=-\frac{2}{L}\sin(2\alpha)\cos^2\alpha\le 0$. Theorem~\ref{thm:krein}(a)(ii) immediately yields $\ell_*(u,L-u)=\pi/k=L$.
+
+\emph{Proof of (d).} Fix $u\in(0,L/2)$ ($\alpha=\pi u/L\in(0,\pi/2)$) and let $\delta:=\pi h/L\to 0^+$ ($\beta=\alpha+\delta$). Then:
+\begin{align*}
+D &= \sqrt{\frac{2}{L}}\bigl(\cos\alpha-\cos(\alpha+\delta)\bigr) = \sqrt{\frac{2}{L}}\,(\sin\alpha)\,\delta + O(\delta^2), \\
+S &= \sqrt{\frac{2}{L}}\bigl(2\cos\alpha + O(\delta)\bigr), \\
+kQ_M &= \frac{2}{L}\bigl(\cos^2\alpha\bigr)\,\delta + O(\delta^2).
+\end{align*}
+Substituting into~\eqref{eq:ell-star-closed} gives
+\[
+t_* \;=\; \frac{-2\cos^2\alpha + \sqrt{4\cos^4\alpha + 16\cos^2\alpha\sin^2\alpha}}{8\cos^2\alpha}\,\delta + O(\delta^2)
+\;=\; \frac{\sqrt{1+4\tan^2\alpha}-1}{4}\,\delta + O(\delta^2).
+\]
+Since $\ell_*=\frac{2L}{\pi}\arctan(t_*)=\frac{2L}{\pi}t_* + O(t_*^3)$ and $\frac{2L}{\pi}\delta=2h$, dividing by $h$ yields~\eqref{eq:short-chord}. Setting $\frac{1}{2}(\sqrt{1+4\tan^2\alpha}-1)=1$ gives $1+4\tan^2\alpha=9\iff\tan\alpha=\sqrt{2}$ (for $\alpha\in(0,\pi/2)$), i.e., $\cos(2\alpha)=\frac{1-\tan^2\alpha}{1+\tan^2\alpha}=-\frac{1}{3}$, proving~\eqref{eq:magic-angle}. Whenever $u\in(u_{\mathrm{crit}},L/2)$, the limiting slope strictly exceeds $1$, so $\ell_*(u,u+h)>h$ for all sufficiently small $h>0$, and by Theorem~\ref{thm:krein}(a) every chord of length $\ell\in(h,\ell_*(u,u+h))$ satisfies $\lambda_1(\Gamma_\ell)>\lambda_1(\Gamma)$.
+\end{proof}
+
+\section{High-Precision Numerical Verification and Open Problems}
+\label{sec:numerics}
+
+All four theorems have been independently verified via our reproducible Python suite (the verification script \texttt{verify\_quantum\_braess.py} and pytest suite \texttt{test\_quantum\_braess.py} in the archived repository):
+\begin{itemize}
+\item \textbf{50-digit \texttt{mpmath} verification of Theorem~\ref{thm:interval}:} Across multiple interval lengths $L\in\{1.0,2.5,3.7,\pi\}$ and attachment pairs $(u,v)$, the closed form~\eqref{eq:interval-kQm} matches the exact Fourier-series reduced Green's form to $3.11\times 10^{-61}$, the cubic tangent law~\eqref{eq:cubic-tangent} matches the Krein quadratic root to $1.49\times 10^{-59}$, the magic tetrahedral angle identities~\eqref{eq:magic-angle} match to $0.0$ ($60$-digit working precision), and the short-chord ratio $\ell_*(u,u+h)/h$ at $h=10^{-12}$ matches~\eqref{eq:short-chord} to $6.40\times 10^{-11}$.
+\item \textbf{Multi-graph DtN secular verification of Theorems~\ref{thm:variational} and~\ref{thm:krein}:} Across $12$ benchmark configurations spanning intervals $[0,1]$ (including nodal $v=0.5$, midpoint-symmetric $(0.2,0.8)$, and detour-improving $(0.35,0.45)$ where $h=0.10$ yet $\ell_*=0.259660>2.59h$), asymmetric $3$-stars $(1.0,0.7,0.35)$ (including the anti-equipotential $S=0, Q_M=+0.028295>0$ early transition), tadpole graphs (loop $1.4$ + tail $1.0$), and asymmetric dumbbells (loops $1.2, 0.8$ + bridge $1.0$), the Krein formula~\eqref{eq:ell-star-closed}--\eqref{eq:anti-equipotential} matches direct secular-determinant root finding for $\lambda_1(\Gamma_\ell)=\lambda_1(\Gamma)$ to maximum absolute error $1.13\times 10^{-12}$ (Table~\ref{tab:benchmarks}).
+\item \textbf{Verification of Theorem~\ref{thm:mult2} and high-length/loop collapse:} Direct secular computations on the circle $C_1$ (both non-antipodal and antipodal chords), the equilateral $3$-star $S_3$ (leaf-to-leaf and center-to-leaf), and the $3$-edge pumpkin $P_3$ confirm $\lambda_1(\Gamma_\ell)\le\lambda_1(\Gamma)$ for all tested lengths $\ell>0$, with strict immediate drops for every non-nodal equipotential pair and flat nodal plateaus for antipodal $C_1$ and center-to-leaf $S_3$ (Figure~\ref{fig:multigraph}(b)).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_interval_laws.pdf}
+\caption{(a)~Exact cubic tangent phase boundary $\ell_*(0,a)=\frac{2L}{\pi}\arctan(\tan^3(\frac{\pi a}{2L}))$ on $[0,L]$ (Theorem~\ref{thm:interval}(b)) compared against the universal variational upper bound $\ell_{\mathrm{var}}(0,a)$ (Theorem~\ref{thm:variational}(a)) and the geodesic line $\ell=a$, separating the spectral-gap improvement phase (blue) from the Braess paradox phase (red). (b)~Exact short-chord limit $\lim_{h\to 0^+}\ell_*(u,u+h)/h=\frac{1}{2}(\sqrt{1+4\tan^2(\pi u/L)}-1)$ and finite-$h$ curves on $[0,L]$, crossing $1$ at the magic tetrahedral angle $u_{\mathrm{crit}}/L=\frac{1}{\pi}\arctan\sqrt{2}\approx 0.3041$ (Theorem~\ref{thm:interval}(d)).}
+\label{fig:interval}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_multigraph_and_mult2.pdf}
+\caption{(a)~Spectral-gap ratio $\lambda_1(\Gamma_\ell)/\lambda_1(\Gamma)$ vs.\ normalized edge length $\ell/(\pi/k_1)$ across simple-$\lambda_1$ topologies, with inset zooming near $\ell=\pi/k_1$ to highlight the anti-equipotential ($S=0$) sign split: interval $(0.2,0.8)$ ($Q_M<0$) crosses at exactly $\ell=\pi/k_1$, whereas the asymmetric $3$-star ($Q_M=+0.028295>0$) crosses early at $\ell_*=0.98192\,(\pi/k_1)$. (b)~Universal multiplicity-$\ge 2$ collapse (Theorem~\ref{thm:mult2}): no chord of any positive length can exceed $\lambda_1(\Gamma)$ on $C_1$, $S_3$, or $P_3$; non-nodal equipotential pairs drop strictly for all $\ell>0$, while antipodal $C_1$ displays a nodal plateau on $(0,\pi/k_1]$.}
+\label{fig:multigraph}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Verification of the exact Krein--DtN law (Theorem~\ref{thm:krein}) against direct metric-graph secular root finding across $12$ multi-graph benchmarks, together with the universal variational upper bound $\ell_{\mathrm{var}}$ (Theorem~\ref{thm:variational}) and half-wavelength $\pi/k_1$.}
+\label{tab:benchmarks}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Graph $\Gamma$ and pair $(u,v)$ & $k_1$ & $\pi/k_1$ & $Q_M$ & $\ell_{\mathrm{var}}$ & $\ell_*$ (Krein) & $\ell_*$ (num.) & $|\Delta\ell_*|$ \\
+\midrule
+$[0,1]$, $(0,0.25)$                     & 3.14159 & 1.00000 & $+0.318310$ & 0.114117 & 0.045167 & 0.045167 & $3.24\times 10^{-14}$ \\
+$[0,1]$, $(0,0.50)$ [nodal $v$]         & 3.14159 & 1.00000 & $+0.000000$ & 0.598093 & 0.500000 & 0.500000 & $2.50\times 10^{-14}$ \\
+$[0,1]$, $(0,0.75)$                     & 3.14159 & 1.00000 & $-0.318310$ & 0.972454 & 0.954833 & 0.954833 & $1.78\times 10^{-14}$ \\
+$[0,1]$, $(0.2,0.8)$ [$S=0, Q_M<0$]     & 3.14159 & 1.00000 & $-0.396280$ & 1.000000 & 1.000000 & 1.000000 & $0.00\times 10^{0\phantom{-}}$ \\
+$[0,1]$, $(0.35,0.45)$ [detour $>h$]    & 3.14159 & 1.00000 & $+0.013971$ & 0.329296 & 0.259660 & 0.259660 & $7.08\times 10^{-14}$ \\
+$[0,1]$, $(0.15,0.65)$                  & 3.14159 & 1.00000 & $-0.257518$ & 0.913606 & 0.892292 & 0.892292 & $5.02\times 10^{-14}$ \\
+3-star $(1,0.7,0.35)$ [$S=0, Q_M>0$]    & 1.81683 & 1.72916 & $+0.028295$ & 1.729164 & 1.697909 & 1.697909 & $7.64\times 10^{-13}$ \\
+3-star $(1,0.7,0.35)$, leaves $(1,2)$   & 1.81683 & 1.72916 & $+0.380315$ & 1.711277 & 1.369104 & 1.369104 & $1.13\times 10^{-12}$ \\
+3-star $(1,0.7,0.35)$, leaves $(1,3)$   & 1.81683 & 1.72916 & $+0.271991$ & 1.377966 & 0.987343 & 0.987343 & $3.22\times 10^{-14}$ \\
+3-star $(1,0.7,0.35)$, leaves $(2,3)$   & 1.81683 & 1.72916 & $+0.584370$ & 0.532495 & 0.166804 & 0.166804 & $9.44\times 10^{-14}$ \\
+Tadpole $(1.4; 1.0)$, (antipode, tip)   & 1.74929 & 1.79592 & $-0.108328$ & 1.619866 & 1.503311 & 1.503311 & $1.07\times 10^{-12}$ \\
+Dumbbell $(1.2, 1.0, 0.8)$, $(1,3)$     & 1.24179 & 2.52990 & $-0.279786$ & 2.507966 & 2.496561 & 2.496561 & $6.38\times 10^{-13}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Open Problems}
+Two natural directions extend the Krein--DtN framework developed here:
+\begin{enumerate}
+\item \emph{Simultaneous multi-edge attachment and Braess hypersurfaces:} When attaching $m\ge 2$ edges $e_{\ell_1},\dots,e_{\ell_m}$ simultaneously to $\Gamma$, the Krein reduction yields an $m$-parameter determinantal hypersurface $\det_{\bp^\perp}(\Lambda_k(\boldsymbol{\ell})^{-1}+M_\Gamma(k^2))=0$ in $\R_{>0}^m$. Can multiple edges cooperate to \emph{raise} $\lambda_1$ on a multiplicity-$2$ graph (overcoming Theorem~\ref{thm:mult2}'s single-edge obstruction), and what is the minimal number of edges required in terms of $\dim E_{\lambda_1}(\Gamma)$?
+\item \emph{Higher-eigenvalue and Schr\"odinger-operator transitions:} Extending Theorem~\ref{thm:krein} to higher simple eigenvalues $\lambda_r(\Gamma)$ ($r\ge 2$) and to quantum graphs with non-zero potential $q\in L^\infty(\Gamma)$ or $\delta$-type vertex couplings (where $\Lambda_k(\ell)$ is replaced by the Sturm--Liouville Weyl--Titchmarsh $M$-function of the added edge).
+\end{enumerate}
+
+\begin{thebibliography}{10}
+
+\bibitem{BandLevy2017}
+R.~Band and G.~L\'evy,
+\emph{Quantum graphs which optimize the spectral gap},
+Ann.\ Henri Poincar\'e \textbf{18} (2017), 3269--3323.
+
+\bibitem{BerkolaikoKennedyKurasovMugnolo2019}
+G.~Berkolaiko, J.~B.~Kennedy, P.~Kurasov, and D.~Mugnolo,
+\emph{Surgery principles for the spectral analysis of quantum graphs},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{372} (2019), 5153--5197.
+
+\bibitem{BerkolaikoKuchment2013}
+G.~Berkolaiko and P.~Kuchment,
+\emph{Introduction to Quantum Graphs},
+Mathematical Surveys and Monographs, vol.~186, Amer.\ Math.\ Soc., Providence, RI, 2013.
+
+\bibitem{Friedlander2005}
+L.~Friedlander,
+\emph{Extremal properties of eigenvalues for a metric graph},
+Ann.\ Inst.\ Fourier (Grenoble) \textbf{55} (2005), 199--211.
+
+\bibitem{Kato1995}
+T.~Kato,
+\emph{Perturbation Theory for Linear Operators},
+Classics in Mathematics, Springer, Berlin, 1995.
+
+\bibitem{KennedyKurasovMalenovaMugnolo2016}
+J.~B.~Kennedy, P.~Kurasov, G.~Malenov\'a, and D.~Mugnolo,
+\emph{On the spectral gap of a quantum graph},
+Ann.\ Henri Poincar\'e \textbf{17} (2016), 2439--2473.
+
+\bibitem{Kurasov2024}
+P.~Kurasov,
+\emph{Spectral Geometry of Graphs},
+Operator Theory: Advances and Applications, vol.~293, Birkh\"auser, Cham, 2024.
+
+\bibitem{Rohleder2017}
+J.~Rohleder,
+\emph{Eigenvalue estimates for the Laplacian on a metric tree},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{145} (2017), 2119--2129.
+
+\end{thebibliography}
+
+\end{document}
