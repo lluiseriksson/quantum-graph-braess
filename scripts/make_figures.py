@@ -206,7 +206,7 @@ def make_fig2() -> None:
 
     ax.axhline(1.0, color="#444444", lw=1.1, ls=":")
     ax.fill_between([0, 1.45], 1.0, 1.15, color="#f2f2f2", alpha=0.8)
-    ax.text(0.42, 1.06, r"Forbidden by Theorem 3 ($\dim E_{\lambda_1} \geq 2$)", fontsize=8.5, color="#555555", style="italic")
+    ax.text(0.42, 1.06, r"Forbidden by Theorem 4.1 ($\dim E_{\lambda_1} \geq 2$)", fontsize=8.5, color="#555555", style="italic")
     ax.plot(ells_m2, r_c_na, color="#0b4f8c", lw=2.1, label=r"Circle $C_1$, non-antipodal ($\Delta s=0.3$)")
     ax.plot(ells_m2, r_c_ap, color="#16a085", lw=2.0, ls="--", label=r"Circle $C_1$, antipodal (nodal plateau)")
     ax.plot(ells_m2, r_s3, color="#c0392b", lw=2.1, label=r"Equilateral 3-star $S_3$ (leaves)")
@@ -215,7 +215,7 @@ def make_fig2() -> None:
     ax.set_ylim(0.32, 1.15)
     ax.set_xlabel(r"Normalized added edge length $\ell / (\pi / k_1)$")
     ax.set_ylabel(r"Spectral gap ratio $\lambda_1(\Gamma_\ell) / \lambda_1(\Gamma)$")
-    ax.set_title(r"(b) Universal Multiplicity-$\geq 2$ Collapse (Theorem 3)")
+    ax.set_title(r"(b) Universal Multiplicity-$\geq 2$ Collapse (Theorem 4.1)")
     ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=7.8)
     ax.grid(alpha=0.25)
 

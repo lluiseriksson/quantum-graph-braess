@@ -43,7 +43,7 @@
 \author{Lluis Eriksson}
 \address{Independent Researcher}
 \email{editor@airr.science}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Reproducible verification suite, 50-digit \texttt{mpmath} checks, pytest suite, and vector figure scripts archived at \url{https://github.com/lluiseriksson/quantum-graph-braess} (release tag \texttt{v1.0.0}).}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Reproducible verification suite, 50-digit \texttt{mpmath} checks, pytest suite, and vector figure scripts archived at \url{https://github.com/lluiseriksson/quantum-graph-braess} (release tag \texttt{v1.0.1}).}
 
 \subjclass[2020]{Primary 34B45, 81Q35; Secondary 35P15, 47A10, 05C50}
 \keywords{quantum graphs, metric graphs, spectral gap, Braess paradox, Krein resolvent formula, Dirichlet-to-Neumann map, reduced Green's function, eigenvalue multiplicity}
@@ -121,7 +121,7 @@ Let $\Gamma$ be a compact connected metric graph of total length $L>0$ with firs
 \cQ_k(\ell) \;:=\; \int_{\Gamma_\ell} |f_\ell'|^2\,dx - k^2\int_{\Gamma_\ell} |f_\ell|^2\,dx
 \;=\; \frac{k}{2}\!\left[D^2\cot\!\left(\frac{k\ell}{2}\right) - S^2\,\frac{kL\tan(k\ell/2)}{kL+2\tan(k\ell/2)}\right].
 \end{equation}
-Consequently, $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ for every $\ell\in(\ell_{\mathrm{var}}(u,v),\pi/k)$, where
+Consequently, whenever $(\psi_1(u),\psi_1(v))\neq(0,0)$, we have $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ for every $\ell\in(\ell_{\mathrm{var}}(u,v),\pi/k)$, where
 \begin{equation}
 \label{eq:ell-var}
 \ell_{\mathrm{var}}(u,v) \;:=\;
@@ -217,7 +217,7 @@ where the energy density $|g'(s)|^2+\lambda(\ell_0)|g(s)|^2$ is constant along $
 \end{lemma}
 
 \begin{proof}
-\emph{Proof of (a).} Fix $0<\ell<\ell'$. Rescaling $e_\ell\cong[0,\ell]$ linearly onto $e_{\ell'}\cong[0,\ell']$ via $s\mapsto(\ell/\ell')s$ defines a linear isomorphism $T:H^1(\Gamma_\ell)\to H^1(\Gamma_{\ell'})$ mapping $F=(f,g)$ to $TF=(f,\tilde{g})$ with $\tilde{g}(y):=g((\ell/\ell')y)$. For every non-zero $F\in H^1(\Gamma_\ell)$,
+\emph{Proof of (a).} Fix $0<\ell<\ell'$. Rescaling $e_\ell\cong[0,\ell]$ linearly onto $e_{\ell'}\cong[0,\ell']$ via $s\mapsto(\ell'/\ell)s$ defines a linear pullback isomorphism $T:H^1(\Gamma_\ell)\to H^1(\Gamma_{\ell'})$ mapping $F=(f,g)$ to $TF=(f,\tilde{g})$ with $\tilde{g}(y):=g((\ell/\ell')y)$. For every non-zero $F\in H^1(\Gamma_\ell)$,
 \[
 \int_{\Gamma_{\ell'}} |(TF)'|^2 = \int_\Gamma |f'|^2 + \frac{\ell}{\ell'}\int_0^\ell |g'|^2 \le \int_{\Gamma_\ell}|F'|^2,
 \qquad
@@ -311,7 +311,7 @@ Fix $\ell\in(0,\pi/k)$ and suppose $F=(f,g)\in\dom(-\Delta_{\Gamma_\ell})\setmin
 \[
 g(s) \;=\; f(u)\frac{\sin(k(\ell-s))}{\sin(k\ell)} + f(v)\frac{\sin(ks)}{\sin(k\ell)}.
 \]
-The derivatives of $g$ directed \emph{into} $e_\ell$ from $0$ and $\ell$ are $g'(0)=-k\cot(k\ell)f(u)+k\csc(k\ell)f(v)$ and $-g'(\ell)=k\csc(k\ell)f(u)-k\cot(k\ell)f(v)$, so the Kirchhoff current vector $\bj:=(-g'(0),g'(\ell))^\top$ leaving $\Gamma$ into $e_\ell$ satisfies $\bj=\Lambda_k(\ell)\bfv_{uv}$. By Kirchhoff conservation on $\Gamma_\ell$, $f\in H^1(\Gamma)$ satisfies the weak equation
+The derivatives of $g$ directed \emph{into} $e_\ell$ from $0$ and $\ell$ are $g'(0)=-k\cot(k\ell)f(u)+k\csc(k\ell)f(v)$ and $-g'(\ell)=k\csc(k\ell)f(u)-k\cot(k\ell)f(v)$, so the outward normal derivative vector $\bj:=(-g'(0),g'(\ell))^\top$ on $e_\ell$ (which by Kirchhoff conservation equals the sum of inward derivatives entering $\Gamma$ at $u$ and $v$) satisfies $\bj=\Lambda_k(\ell)\bfv_{uv}$. By integration by parts on $\Gamma$, $f\in H^1(\Gamma)$ satisfies the weak equation
 \begin{equation}
 \label{eq:weak-gamma}
 \int_\Gamma f'\varphi'\,dx - k^2\int_\Gamma f\varphi\,dx \;=\; -j_u\,\varphi(u) - j_v\,\varphi(v) \qquad \forall\,\varphi\in H^1(\Gamma).
@@ -370,7 +370,7 @@ First, we show $\lambda_1(\Gamma_\ell)>k^2$ for all sufficiently small $\ell>0$.
 \[
 |f_m(u)-f_m(v)| \;=\; |g_m(0)-g_m(\ell_m)| \;\le\; \sqrt{\ell_m}\left(\int_0^{\ell_m}|g_m'|^2\right)^{1/2} \;\le\; k\sqrt{\ell_m} \;\to\; 0,
 \]
-and $\|g_m\|_{L^2(e_{\ell_m})}^2\le\ell_m\|g_m\|_\infty^2=O(\ell_m)\to 0$ (since $\|f_m\|_{H^1(\Gamma)}$ is bounded and $H^1(\Gamma)\hookrightarrow C(\Gamma)$). Passing to a weakly convergent subsequence $f_m\rightharpoonup f_\infty$ in $H^1(\Gamma)$ (strongly in $C(\Gamma)$ and $L^2(\Gamma)$) yields $f_\infty\in H_0^1$, $\|f_\infty\|_{L^2(\Gamma)}=1$, $\int_\Gamma f_\infty=0$, and $\mathcal{E}_\Gamma(f_\infty)\le\liminf\mathcal{E}_\Gamma(f_m)\le k^2<\lambda_1(\Gamma/\{u\sim v\})$, a contradiction. Hence $\lambda_1(\Gamma_\ell)>k^2$ for all sufficiently small $\ell>0$.
+and $\|g_m\|_{L^2(e_{\ell_m})}^2\le\ell_m\|g_m\|_\infty^2=O(\ell_m)\to 0$ (since $\|f_m\|_{H^1(\Gamma)}$ is uniformly bounded, $H^1(\Gamma)\hookrightarrow C(\Gamma)$ bounds $|f_m(u)|$, and $|g_m(s)|\le|f_m(u)|+\sqrt{\ell_m}\|g_m'\|_{L^2(0,\ell_m)}=O(1)$). Passing to a weakly convergent subsequence $f_m\rightharpoonup f_\infty$ in $H^1(\Gamma)$ (strongly in $C(\Gamma)$ and $L^2(\Gamma)$) yields $f_\infty\in H_0^1$, $\|f_\infty\|_{L^2(\Gamma)}=1$, $\int_\Gamma f_\infty=0$, and $\mathcal{E}_\Gamma(f_\infty)\le\liminf\mathcal{E}_\Gamma(f_m)\le k^2<\lambda_1(\Gamma/\{u\sim v\})$, a contradiction. Hence $\lambda_1(\Gamma_\ell)>k^2$ for all sufficiently small $\ell>0$.
 
 Now apply Lemma~\ref{lem:monotonicity}(a)--(c):
 \begin{itemize}
@@ -384,7 +384,21 @@ Now apply Lemma~\ref{lem:monotonicity}(a)--(c):
 
 \emph{Proof of (b).} By~\eqref{eq:QM-spectral}, $kQ_M\ge-\frac{D^2}{kL}$, with equality iff $\psi_j(u)\psi_1(v)=\psi_j(v)\psi_1(u)$ for every $j\ge 2$. In~\eqref{eq:ell-star-closed}, $q\mapsto\frac{-q+\sqrt{q^2+S^2 D^2}}{S^2}=\frac{D^2}{q+\sqrt{q^2+S^2 D^2}}$ is strictly decreasing in $q\in\R$. Evaluating at $q=-\frac{D^2}{kL}$ yields precisely $t_{\mathrm{var}}=\frac{|D|(|D|+\sqrt{D^2+(kL)^2 S^2})}{kL S^2}$, proving $\ell_*(u,v)\le\ell_{\mathrm{var}}(u,v)$ with the stated equality condition (and for $S=0, D\neq 0$, $\ell_{\mathrm{var}}=\pi/k$, so $\ell_*<\ell_{\mathrm{var}}$ iff $Q_M>0$).
 
-\emph{Proof of (c).} When $\bp=(0,0)^\top$, extending $\psi_1$ by $g\equiv 0$ on $e_\ell$ defines an exact mean-zero eigenfunction of $-\Delta_{\Gamma_\ell}$ at eigenvalue $k^2$ for every $\ell>0$, so $\lambda_1(\Gamma_\ell)\le k^2$ for all $\ell>0$. On $\Gamma/\{u\sim v\}$, $\psi_1\in H_0^1$ remains the simple ground state if $\lambda_2(\Gamma/\{u\sim v\})\ge\lambda_2(\Gamma)>k^2$, and the exact same compactness argument as in Step~3 shows $\lambda_2(\Gamma_\ell)>k^2$ for small $\ell>0$, whence $\lambda_1(\Gamma_\ell)=k^2$ on a positive interval $(0,\ell_{\mathrm{nod}}]$. For $\ell>2\pi/k$, the function equal to $\sin(2\pi s/\ell)$ on $e_\ell$ and $0$ on $\Gamma$ is continuous, non-zero, and mean-zero with Rayleigh quotient $(2\pi/\ell)^2<k^2$, proving $\lambda_1(\Gamma_\ell)<k^2$. Finally, for $\ell\in(0,\pi/k)$, $\bp=0$ turns~\eqref{eq:krein-system} into $(I_2+M_\Gamma(k^2)\Lambda_k(\ell))\bfv_{uv}=0$ (with $\alpha$ free, corresponding to $\tilde{\psi}_1$); hence $k^2$ has multiplicity $\ge 2$ (a second branch hits $k^2$ from above) iff $\det(I_2+M_\Gamma(k^2)\Lambda_k(\ell))=0$, and at the smallest such root $\ell_0\in(0,\pi/k)$ the non-trivial solution has $\bfv_{uv}\neq 0$ (hence $g\not\equiv 0$), forcing the crossing branch to enter $(0,k^2)$ for $\ell>\ell_0$.
+\emph{Proof of (c).} When $\bp=(0,0)^\top$, extending $\psi_1$ by $g\equiv 0$ on $e_\ell$ defines an exact mean-zero eigenfunction $\tilde{\psi}_1=(\psi_1,0)$ of $-\Delta_{\Gamma_\ell}$ at eigenvalue $k^2$ for every $\ell>0$, so $\lambda_1(\Gamma_\ell)\le k^2$ for all $\ell>0$. On $\Gamma/\{u\sim v\}$, $\psi_1\in H_0^1$ remains the simple ground state since $\lambda_2(\Gamma/\{u\sim v\})\ge\lambda_2(\Gamma)>k^2$ (by form-domain restriction); applying the exact same compactness argument as in Step~3 to normalized eigenfunctions $F_m=(f_m,g_m)$ of $\lambda_2(\Gamma_{\ell_m})$ chosen $L^2(\Gamma_{\ell_m})$-orthogonal to both $\bOne$ and $\tilde{\psi}_1=(\psi_1,0)$ (so $\langle f_m,\psi_1\rangle_{L^2(\Gamma)}=0$) yields $\lambda_2(\Gamma_\ell)>k^2$ for all sufficiently small $\ell>0$, whence $\lambda_1(\Gamma_\ell)=k^2$ on a positive interval $(0,\ell_{\mathrm{nod}}]$. For $\ell>2\pi/k$, the function equal to $\sin(2\pi s/\ell)$ on $e_\ell$ and $0$ on $\Gamma$ is continuous, non-zero, and mean-zero with Rayleigh quotient $(2\pi/\ell)^2<k^2$, proving $\lambda_1(\Gamma_\ell)<k^2$. Finally, for $\ell\in(0,\pi/k)$, $\bp=0$ turns~\eqref{eq:krein-system} into $(I_2+M_\Gamma(k^2)\Lambda_k(\ell))\bfv_{uv}=0$ (with $\alpha$ free, corresponding to $\tilde{\psi}_1$); hence $k^2$ has multiplicity $\ge 2$ (a second branch hits $k^2$ from above) iff $\det(I_2+M_\Gamma(k^2)\Lambda_k(\ell))=0$. At the smallest such root $\ell_0\in(0,\pi/k)$, choosing $\alpha=0$ and a non-zero $\bfv_{uv}\in\ker(I_2+M_\Gamma(k^2)\Lambda_k(\ell_0))$ produces an eigenfunction $F_0=(f_0,g_0)$ of $-\Delta_{\Gamma_{\ell_0}}$ at eigenvalue $k^2$ with $\int_{\Gamma_{\ell_0}} F_0=0$ and $\bfv_{uv}=(g_0(0),g_0(\ell_0))^\top\neq 0$; since $-g_0''=k^2 g_0$ ($k>0$) and $g_0\not\equiv 0$, $g_0$ is non-constant, so $\int_0^{\ell_0}|g_0'|^2>0$. For any $\ell>\ell_0$, let $T:H^1(\Gamma_{\ell_0})\to H^1(\Gamma_\ell)$ be the rescaling pullback of Lemma~\ref{lem:monotonicity}(a) and set $H_\ell:=T(F_0)-c_\ell\bOne\in H^1(\Gamma_\ell)$ with $c_\ell:=(L+\ell)^{-1}\int_{\Gamma_\ell}T(F_0)$, so $\int_{\Gamma_\ell}H_\ell=0$. Because $H_\ell=T(F_0-c_\ell\bOne)$, $\ell_0/\ell<1<\ell/\ell_0$, and $\int_{\Gamma_{\ell_0}} F_0=0$, we obtain
+\[
+\int_{\Gamma_\ell}|H_\ell'|^2
+= \int_\Gamma|f_0'|^2 + \frac{\ell_0}{\ell}\int_0^{\ell_0}|g_0'|^2
+< \int_{\Gamma_{\ell_0}}|F_0'|^2 = k^2\|F_0\|_{L^2(\Gamma_{\ell_0})}^2,
+\]
+while
+\[
+\int_{\Gamma_\ell}|H_\ell|^2
+= \int_\Gamma|f_0-c_\ell|^2 + \frac{\ell}{\ell_0}\int_0^{\ell_0}|g_0-c_\ell|^2
+\ge \|F_0-c_\ell\bOne\|_{L^2(\Gamma_{\ell_0})}^2
+= \|F_0\|_{L^2(\Gamma_{\ell_0})}^2 + c_\ell^2(L+\ell_0)
+\ge \|F_0\|_{L^2(\Gamma_{\ell_0})}^2.
+\]
+Hence $\lambda_1(\Gamma_\ell)\le\mathcal{E}_{\Gamma_\ell}(H_\ell)/\|H_\ell\|_{L^2(\Gamma_\ell)}^2<k^2$ strictly for every $\ell>\ell_0$.
 \end{proof}
 
 \begin{remark}[Asymmetric $3$-star realization of the $S=0, Q_M>0$ sign transition]
@@ -417,7 +431,7 @@ Fix arbitrary $u,v\in\Gamma$. Consider the linear evaluation-difference function
 \item If $\psi(u)=\psi(v)\neq 0$, then $D=0$ and $S=2\psi(u)\neq 0$, so Theorem~\ref{thm:variational}(b) immediately yields $\lambda_1(\Gamma_\ell)<\lambda_1(\Gamma)$ strictly for every $\ell>0$.
 \item If $\psi(u)=\psi(v)=0$, then extending $\psi$ by $0$ on $e_\ell$ produces a non-zero mean-zero function $\tilde{\psi}\in H^1(\Gamma_\ell)$ with Rayleigh quotient $\mathcal{E}_{\Gamma_\ell}(\tilde{\psi})/\|\tilde{\psi}\|_{L^2(\Gamma_\ell)}^2=\lambda_1(\Gamma)$, proving $\lambda_1(\Gamma_\ell)\le\lambda_1(\Gamma)$ for every $\ell>0$.
 \end{itemize}
-For the canonical families: on a circle $C_L$ ($k_1=2\pi/L$, $E_{\lambda_1}=\spanop\{\cos(\frac{2\pi x}{L}),\sin(\frac{2\pi x}{L})\}$), for any non-antipodal $u,v$ the symmetric cosine centered at the midpoint of $u,v$ satisfies $\psi(u)=\psi(v)\neq 0$ (whereas for antipodal $u,v$ every $\psi\in E_{\lambda_1}$ has $\psi(u)=-\psi(v)$, so $\psi(u)=\psi(v)$ forces $\psi(u)=\psi(v)=0$, yielding a nodal plateau on $(0,L/2]$). On an equilateral $d$-star $S_d$ ($d\ge 3$, arm length $a$, $k_1=\pi/(2a)$, $\dim E_{\lambda_1}=d-1\ge 2$), every $\psi\in E_{\lambda_1}$ vanishes at the center and takes the form $c_r\sin(\frac{\pi x_r}{2a})$ on arm $r$ with $\sum_{r=1}^d c_r=0$: for any two distinct leaves $r_1,r_2$, choosing $c_{r_1}=c_{r_2}=1$ and $c_{r_3}=-2$ ($0$ elsewhere) gives $\psi(r_1)=\psi(r_2)=1\neq 0$ (strict drop for all $\ell>0$), whereas between the center $0$ and leaf $r_1$, $\psi(0)=0$ forces $\psi(r_1)=0$ (nodal plateau). On a $d$-edge pumpkin $P_d$ ($d\ge 3$, parallel edges of length $a$ joining two vertices, $k_1=\pi/a$, $\dim E_{\lambda_1}=d-1\ge 2$) and equilateral $K_n$ ($n\ge 3$, $\dim E_{\lambda_1}=n-1\ge 2$), $\dim E_{\lambda_1}\ge 2$ holds directly.
+For the canonical families: on a circle $C_L$ ($k_1=2\pi/L$, $E_{\lambda_1}=\spanop\{\cos(\frac{2\pi x}{L}),\sin(\frac{2\pi x}{L})\}$), for any non-antipodal $u,v$ the symmetric cosine centered at the midpoint of $u,v$ satisfies $\psi(u)=\psi(v)\neq 0$ (whereas for antipodal $u,v$ every $\psi\in E_{\lambda_1}$ has $\psi(u)=-\psi(v)$, so $\psi(u)=\psi(v)$ forces $\psi(u)=\psi(v)=0$, yielding a nodal plateau on $(0,L/2]$). On an equilateral $d$-star $S_d$ ($d\ge 3$, arm length $a$, $k_1=\pi/(2a)$, $\dim E_{\lambda_1}=d-1\ge 2$), every $\psi\in E_{\lambda_1}$ vanishes at the center and takes the form $c_r\sin(\frac{\pi x_r}{2a})$ on arm $r$ with $\sum_{r=1}^d c_r=0$: for any two distinct leaves $r_1,r_2$, choosing $c_{r_1}=c_{r_2}=1$ and $c_{r_3}=-2$ ($0$ elsewhere) gives $\psi(r_1)=\psi(r_2)=1\neq 0$ (strict drop for all $\ell>0$), whereas between the center $0$ and leaf $r_1$, $\psi(0)=0$ forces $\psi(r_1)=0$ (nodal plateau). On a $d$-edge pumpkin $P_d$ ($d\ge 3$, parallel edges of length $a$ joining two vertices, $k_1=\pi/a$), $\dim E_{\lambda_1}=d\ge 3$ (spanned by the $d-1$ zero-sum Dirichlet sine modes $\sin(\pi x_r/a)$ together with the symmetric Neumann mode $\cos(\pi x_r/a)$ on every edge), and on equilateral $K_n$ ($n\ge 3$), $\dim E_{\lambda_1}=n-1\ge 2$.
 \end{proof}
 
 \section{Exact Interval Chord Law, Cubic Tangent Scaling, and Magic Tetrahedral Angle}
@@ -539,7 +553,7 @@ All four theorems have been independently verified via our reproducible Python s
 \begin{itemize}
 \item \textbf{50-digit \texttt{mpmath} verification of Theorem~\ref{thm:interval}:} Across multiple interval lengths $L\in\{1.0,2.5,3.7,\pi\}$ and attachment pairs $(u,v)$, the closed form~\eqref{eq:interval-kQm} matches the exact Fourier-series reduced Green's form to $3.11\times 10^{-61}$, the cubic tangent law~\eqref{eq:cubic-tangent} matches the Krein quadratic root to $1.49\times 10^{-59}$, the magic tetrahedral angle identities~\eqref{eq:magic-angle} match to $0.0$ ($60$-digit working precision), and the short-chord ratio $\ell_*(u,u+h)/h$ at $h=10^{-12}$ matches~\eqref{eq:short-chord} to $6.40\times 10^{-11}$.
 \item \textbf{Multi-graph DtN secular verification of Theorems~\ref{thm:variational} and~\ref{thm:krein}:} Across $12$ benchmark configurations spanning intervals $[0,1]$ (including nodal $v=0.5$, midpoint-symmetric $(0.2,0.8)$, and detour-improving $(0.35,0.45)$ where $h=0.10$ yet $\ell_*=0.259660>2.59h$), asymmetric $3$-stars $(1.0,0.7,0.35)$ (including the anti-equipotential $S=0, Q_M=+0.028295>0$ early transition), tadpole graphs (loop $1.4$ + tail $1.0$), and asymmetric dumbbells (loops $1.2, 0.8$ + bridge $1.0$), the Krein formula~\eqref{eq:ell-star-closed}--\eqref{eq:anti-equipotential} matches direct secular-determinant root finding for $\lambda_1(\Gamma_\ell)=\lambda_1(\Gamma)$ to maximum absolute error $1.13\times 10^{-12}$ (Table~\ref{tab:benchmarks}).
-\item \textbf{Verification of Theorem~\ref{thm:mult2} and high-length/loop collapse:} Direct secular computations on the circle $C_1$ (both non-antipodal and antipodal chords), the equilateral $3$-star $S_3$ (leaf-to-leaf and center-to-leaf), and the $3$-edge pumpkin $P_3$ confirm $\lambda_1(\Gamma_\ell)\le\lambda_1(\Gamma)$ for all tested lengths $\ell>0$, with strict immediate drops for every non-nodal equipotential pair and flat nodal plateaus for antipodal $C_1$ and center-to-leaf $S_3$ (Figure~\ref{fig:multigraph}(b)).
+\item \textbf{Verification of Theorem~\ref{thm:mult2} and high-length/loop collapse:} Direct secular computations on the circle $C_1$ (both non-antipodal and antipodal chords), the equilateral $3$-star $S_3$ (leaf-to-leaf and center-to-leaf), and the $3$-edge pumpkin $P_3$ confirm $\lambda_1(\Gamma_\ell)\le\lambda_1(\Gamma)$ for all tested lengths $\ell>0$, with strict immediate drops for every non-nodal equipotential pair and flat nodal plateaus for antipodal $C_1$ and center-to-leaf $S_3$ (representative curves shown in Figure~\ref{fig:multigraph}(b)).
 \end{itemize}
 
 \begin{figure}[t]
